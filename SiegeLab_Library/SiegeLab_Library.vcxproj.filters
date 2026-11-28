@@ -13,6 +13,12 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\PhysicsWorld">
+      <UniqueIdentifier>{cd201872-91fe-4cae-9425-f69260e650e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\PhysicsWorld">
+      <UniqueIdentifier>{ec20243f-7b64-4fe0-a335-f41f7b901b1b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -57,6 +63,21 @@
     <ClInclude Include="HeavyProjectile.h">
       <Filter>Fichiers d'en-tête</Filter>
     </ClInclude>
+    <ClInclude Include="PhysicsWorld.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventGenerator.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsRegistration.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventDispatcher.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="ICollisionListener.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -88,6 +109,21 @@
     </ClCompile>
     <ClCompile Include="HeavyProjectile.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionEventGenerator.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysicsRegistration.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionEventDispatcher.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="ICollisionListener.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,38 +1,65 @@
 #pragma once
-class LauncherTest : public::testing::Test {
-public:
-	double Get_Azimuth(Launcher _l) { return _l.yaw; };
-	double Get_Elevation(Launcher _l) { return _l.pitch; };
-	double Get_Speed(Launcher _l) { return _l.speed; };
-	void Set_Azimuth(Launcher& _l, double _a) { _l.yaw = _a; };
-	void Set_Elevation(Launcher& _l, double _e) { _l.pitch = _e; };
-	void Set_Speed(Launcher& _l, double _s) { _l.speed = _s; };
 
-	bool Ecart(cyclone::Vector3 _v1, cyclone::Vector3 _v2, double _ecart) {
-		cyclone::Vector3 a = 
-		{
-		real_abs(_v1.x),
-		real_abs(_v1.y),
-		real_abs(_v1.z) 
-		};
+#include <cmath>
 
-		cyclone::Vector3 b = 
-		{
-		real_abs(_v2.x),
-		real_abs(_v2.y),
-		real_abs(_v2.z) 
-		};
+class LauncherTest : public ::testing::Test
+{
+protected:
+    static constexpr double kTolerance = 1e-4;
 
-		cyclone::Vector3 result = a - b;
-		result = {
-		real_abs(result.x),
-		real_abs(result.y),
-		real_abs(result.z)
-		};
-		return result.x <= _ecart 
-			&& result.y <= _ecart 
-			&& result.z <= _ecart;
-	}
+    static void AimAt(Launcher& _launcher,
+        double _azimuth_deg,
+        double _elevation_deg,
+        double _speed_mps)
+    {
+        InputSnapshot input{};
 
+        if (_azimuth_deg != 0.0)
+        {
+            input.move_right_d = _azimuth_deg > 0.0;
+            input.move_left_a = _azimuth_deg < 0.0;
+            _launcher.Aim(input, static_cast<float>(std::abs(_azimuth_deg) / 90.0));
+            input = {};
+        }
+
+        const double elevation_delta = _elevation_deg - 5.0;
+        if (elevation_delta != 0.0)
+        {
+            input.pitch_up_w = elevation_delta > 0.0;
+            input.pitch_down_s = elevation_delta < 0.0;
+            _launcher.Aim(input, static_cast<float>(std::abs(elevation_delta) / 90.0));
+            input = {};
+        }
+
+        const double speed_delta = _speed_mps - 8.0;
+        if (speed_delta != 0.0)
+        {
+            input.speed_up_e = speed_delta > 0.0;
+            input.speed_down_q = speed_delta < 0.0;
+            _launcher.Aim(input, static_cast<float>(std::abs(speed_delta) / 10.0));
+        }
+        else
+        {
+            _launcher.Aim(input, 0.0f);
+        }
+    }
+
+    static cyclone::Vector3 ExpectedDirection(double _azimuth_deg,
+        double _elevation_deg)
+    {
+        const double azimuth = _azimuth_deg * DEG2RAD;
+        const double elevation = _elevation_deg * DEG2RAD;
+        return cyclone::Vector3(
+            std::cos(elevation) * std::cos(azimuth),
+            std::sin(elevation),
+            std::cos(elevation) * std::sin(azimuth));
+    }
+
+    static bool Ecart(const cyclone::Vector3& _actual,
+        const cyclone::Vector3& _expected)
+    {
+        return std::abs(_actual.x - _expected.x) <= kTolerance
+            && std::abs(_actual.y - _expected.y) <= kTolerance
+            && std::abs(_actual.z - _expected.z) <= kTolerance;
+    }
 };
-

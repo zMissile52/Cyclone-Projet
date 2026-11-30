@@ -49,7 +49,7 @@ struct InputSnapshot
 class InputController
 {
 public:
-	InputSnapshot capture() const;
+	InputSnapshot Capture() const;
 };
 
 #endif

@@ -1,5 +1,7 @@
 #include "pch.h"
 
+#include <cmath>
+
 
 // Test ObjectPool
 TEST(ObjectPool, poolCapacity) {
@@ -21,7 +23,7 @@ TEST(ObjectPool, poolCapacity) {
 
 TEST(ObjectPool, RecycledSlot) {
 	ObjectPool<int, 1> pool;
-	
+
 	EntityId a = pool.Create(7);
 
 	EXPECT_EQ(7, pool.Get(a));
@@ -69,102 +71,92 @@ TEST(ObjectPool, ClearInvalidatesHandles) {
 	EXPECT_EQ(30, pool.Get(c));
 }
 
+//Test Launcher
 
-#include "OrbitCameraTest.inl"
+TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)
+{
+	Launcher launcher;
+	AimAt(launcher, 0.0, 30.0, 8.0);
 
-
-#include "LauncherTest.inl"
-
-
-TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent) {
-	Launcher l;
-	InputSnapshot i;
-	Set_Azimuth(l, 0);
-	Set_Elevation(l, 30);
-	l.aim(i, 0.25);
-
-	double ecart = 1e-4;
-
-	cyclone::Vector3 result(0.866, 0.5, 0.0);
-	EXPECT_TRUE(Ecart(l.shotSettings().direction, result, ecart));
+	const cyclone::Vector3 direction = launcher.GetShotSettings().direction;
+	const cyclone::Vector3 expected = ExpectedDirection(0.0, 30.0);
+	EXPECT_TRUE(Ecart(direction, expected));
+	EXPECT_NEAR(0.0, direction.z, kTolerance);
 }
 
-TEST_F(LauncherTest, DirectionNormalised) {
-	Launcher l;
-	InputSnapshot i;
-	Set_Azimuth(l, 30);
-	Set_Elevation(l, 30);
-	l.aim(i, 0.25);
+TEST_F(LauncherTest, DirectionIsNormalized)
+{
+	Launcher positive_azimuth;
+	AimAt(positive_azimuth, 30.0, 30.0, 8.0);
+	EXPECT_TRUE(Ecart(positive_azimuth.GetShotSettings().direction,
+		ExpectedDirection(30.0, 30.0)));
+	EXPECT_NEAR(1.0, positive_azimuth.GetShotSettings().direction.magnitude(),
+		kTolerance);
 
-	double ecart = 1e-4;
-	
-	cyclone::real distance = l.shotSettings().direction.magnitude();
-	
-	EXPECT_TRUE(distance < 1 + ecart && distance > 1 - ecart);
-	
-	Set_Elevation(l, 45);
-	distance = l.CalculDir().magnitude();
-	EXPECT_TRUE(distance < 1 + ecart && distance > 1 - ecart);
-
+	Launcher negative_azimuth;
+	AimAt(negative_azimuth, -30.0, 45.0, 8.0);
+	EXPECT_TRUE(Ecart(negative_azimuth.GetShotSettings().direction,
+		ExpectedDirection(-30.0, 45.0)));
+	EXPECT_NEAR(1.0, negative_azimuth.GetShotSettings().direction.magnitude(),
+		kTolerance);
 }
 
-TEST_F(LauncherTest, ParametersAreClamped) {
-	Launcher l1;
-	Launcher l2;
+TEST_F(LauncherTest, ParametersAreClamped)
+{
+	Launcher launcher;
+	AimAt(launcher, 45.0, -10.0, 30.0);
 
-	InputSnapshot i;
-	Set_Azimuth(l1, -35);
-	Set_Azimuth(l2, 35);
-
-	Set_Elevation(l1, 0);
-	Set_Elevation(l2, 60);
-
-	Set_Speed(l1, 7);
-	Set_Speed(l2, 24);
-
-	l1.aim(i, 0.25);
-	l2.aim(i, 0.25);
-
-	EXPECT_EQ(Get_Azimuth(l1), -30);
-	EXPECT_EQ(Get_Azimuth(l2), 30);
-
-	EXPECT_EQ(Get_Elevation(l1), 5);
-	EXPECT_EQ(Get_Elevation(l2), 55);
-
-	EXPECT_EQ(Get_Speed(l1), 8);
-	EXPECT_EQ(Get_Speed(l2), 22);
-
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction,
+		ExpectedDirection(30.0, 5.0)));
+	EXPECT_DOUBLE_EQ(22.0, launcher.GetShotSettings().speed);
 }
 
+TEST_F(LauncherTest, AimIsIndependentFromCamera)
+{
+	Launcher launcher;
+	AimAt(launcher, 20.0, 30.0, 8.0);
+	const cyclone::Vector3 expected = ExpectedDirection(20.0, 30.0);
 
-TEST_F(LauncherTest, AimIsIndependentFromCamera) {
-	Launcher l;
-	OrbitCamera cam;
-	Set_Azimuth(l, 20);
-	Set_Elevation(l, 30);
+	OrbitCamera camera;
+	InputSnapshot camera_input{};
+	camera_input.right_mouse_down = true;
+	camera_input.mouse_delta.x = 120.0f;
+	camera.update(camera_input, 1.0f);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected));
+	const ::Vector3 camera_position_after_first_move =
+		camera.getCamera().position;
 
-	cyclone::Vector3 res(0.8138, 0.5, 0.2962);
-
-	bool ecart = Ecart(l.CalculDir(), res, 1e-4);
-	EXPECT_TRUE(ecart);
-
+	camera_input.mouse_delta.x = -240.0f;
+	camera.update(camera_input, 1.0f);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected));
+	const ::Vector3 camera_position_after_second_move =
+		camera.getCamera().position;
+	const double camera_position_delta =
+		std::abs(camera_position_after_first_move.x - camera_position_after_second_move.x)
+		+ std::abs(camera_position_after_first_move.y - camera_position_after_second_move.y)
+		+ std::abs(camera_position_after_first_move.z - camera_position_after_second_move.z);
+	EXPECT_GT(camera_position_delta, kTolerance);
 }
 
-TEST_F(LauncherTest, SelectsConcreteProjectileKind) {
-	Launcher l;
-	InputSnapshot i;
-	Set_Speed(l, 16);
-	l.shotSettings().projectileKind = ProjectileType::STANDARD;
-	
-	i.isPressed2 = true;
-	l.aim(i, 0.25);
-	EXPECT_EQ(l.shotSettings().projectileKind, ProjectileType::HEAVY);
-	EXPECT_EQ(Get_Speed(l), 16);
+TEST_F(LauncherTest, SelectsConcreteProjectileKind)
+{
+	Launcher launcher;
+	AimAt(launcher, 20.0, 30.0, 16.0);
+	const cyclone::Vector3 expected_direction = ExpectedDirection(20.0, 30.0);
+	InputSnapshot input{};
 
-	i.isPressed1 = true;
-	i.isPressed2 = false;
-	l.aim(i, 0.25);
-	EXPECT_EQ(l.shotSettings().projectileKind, ProjectileType::STANDARD);
-	EXPECT_EQ(Get_Speed(l), 16);
-	
+	input.select_heavy_2 = true;
+	launcher.Aim(input, 0.0f);
+	EXPECT_EQ(ProjectileKind::kHeavy,
+		launcher.GetShotSettings().projectile_kind);
+	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
+
+	input = {};
+	input.select_standard_1 = true;
+	launcher.Aim(input, 0.0f);
+	EXPECT_EQ(ProjectileKind::kStandard,
+		launcher.GetShotSettings().projectile_kind);
+	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }

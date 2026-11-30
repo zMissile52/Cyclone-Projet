@@ -1,11 +1,17 @@
 #include "InputController.h"
 
-InputSnapshot InputController::capture() const
+InputSnapshot InputController::Capture() const
 {
-	InputSnapshot snapshot;
+	InputSnapshot snapshot{};
 	snapshot.right_mouse_down = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
 	snapshot.mouse_delta = GetMouseDelta();
 
+	snapshot.move_left_a = IsKeyDown(KEY_A);
+	snapshot.move_right_d = IsKeyDown(KEY_D);
+	snapshot.pitch_up_w = IsKeyDown(KEY_W);
+	snapshot.pitch_down_s = IsKeyDown(KEY_S);
+	snapshot.speed_down_q = IsKeyDown(KEY_Q);
+	snapshot.speed_up_e = IsKeyDown(KEY_E);
 
 	for (int i = 0; i < (int)E_Key::Count; i++) {
 		if (IsKeyPressed(g_keyLinks[i])) {

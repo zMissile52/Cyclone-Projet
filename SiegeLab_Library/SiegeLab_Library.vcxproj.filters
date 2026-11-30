@@ -78,6 +78,12 @@
     <ClInclude Include="ICollisionListener.h">
       <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
     </ClInclude>
+    <ClInclude Include="CollisionSphere.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionBox.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -123,6 +129,12 @@
       <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
     <ClCompile Include="ICollisionListener.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionSphere.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionBox.cpp">
       <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
   </ItemGroup>

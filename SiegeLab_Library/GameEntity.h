@@ -1,9 +1,7 @@
 #ifndef SIEGELAB_LIBRARY_GAMEENTITY_H_
 #define SIEGELAB_LIBRARY_GAMEENTITY_H_
 
-struct RigidBody {
-	// TODO voir qu'est ce que c'est sensé etre
-};
+#include <cyclone/body.h>
 
 
 class GameEntity
@@ -12,7 +10,7 @@ public:
 	virtual ~GameEntity() = default;
 	virtual void draw() const = 0;
 private:
-	RigidBody body;
+	cyclone::RigidBody body;
 };
 
 #endif

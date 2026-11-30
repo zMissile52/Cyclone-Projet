@@ -154,8 +154,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="CollisionBox.h" />
     <ClInclude Include="CollisionEventDispatcher.h" />
     <ClInclude Include="CollisionEventGenerator.h" />
+    <ClInclude Include="CollisionSphere.h" />
     <ClInclude Include="EntityId.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
@@ -175,8 +177,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CollisionBox.cpp" />
     <ClCompile Include="CollisionEventDispatcher.cpp" />
     <ClCompile Include="CollisionEventGenerator.cpp" />
+    <ClCompile Include="CollisionSphere.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="ICollisionListener.cpp" />
     <ClCompile Include="InputController.cpp" />

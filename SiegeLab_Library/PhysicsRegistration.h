@@ -5,7 +5,7 @@
 class PhysicsRegistration
 {
 	EntityId id;
-	RigidBody* bodyptr;
+	cyclone::RigidBody* bodyptr;
 	cyclone::CollisionPrimitive* collideptr;
 	// TODO ShapeKind ?
 };

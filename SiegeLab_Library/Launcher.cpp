@@ -1,6 +1,9 @@
 #include "Launcher.h"
 #include <algorithm>
 #include <iostream>
+#include <functional>
+
+#include "raylib.h"
 #include "raymath.h"
 
 void Launcher::aim(const InputSnapshot _settings, float _dt)
@@ -24,51 +27,42 @@ void Launcher::aim(const InputSnapshot _settings, float _dt)
         pitch = pitch + budget;
     }
 
-    // speed
-    if (_settings.isPressedQ) {
-        speed = speed - budget;
+
+void Launcher::UpdateAnglesAndSpeed(const InputSnapshot& _input, float _dt)
+{
+    const double step_deg = static_cast<double>(_dt) * m_turn_rate_deg_per_sec;
+    const double step_speed = static_cast<double>(_dt) * kSpeedAdjustRate;
+
+    std::function<void(E_Key, double&, double, double, double)> updateKeyUsed = 
+        [_input, this](E_Key k, double& v, double step, 
+            double min, double max) {
+        if (_input.is_key_down[(int)k]) {
+            v = std::clamp(v - step, min, max);
+        }
+    };
+    
+    for (int i = 0; i < 6; i++) {
+        if (i < 2) {
+            updateKeyUsed(m_key_down_used[i], m_yaw_deg, step_deg,
+                kMinYawDeg, kMaxYawDeg);
+        }
+        if (i < 4) {
+            updateKeyUsed(m_key_down_used[i], m_pitch_deg, step_deg,
+                kMinPitchDeg, kMaxPitchDeg);
+        }
+        if (i < 6) {
+            updateKeyUsed(m_key_down_used[i], m_speed_mps, step_deg,
+                kMinSpeedMps, kMaxSpeedMps);
+        }
     }
-    if (_settings.isPressedE) {
-        speed = speed + budget;
+
+    if (_input.select_standard_1)
+    {
+        m_shot_settings.projectile_kind = ProjectileKind::kStandard;
     }
-
-    // weapon change
-    if (_settings.isPressed1) {
-        shotSets.projectileKind = ProjectileType::STANDARD;
-    }
-    if (_settings.isPressed2) {
-        shotSets.projectileKind = ProjectileType::HEAVY;
-    }
-
-    // speed orientation
-    double step = 20;
-    if (_settings.add_speed_orient) {
-        speed_orient = speed_orient + step;
-    }
-    if (_settings.remove_speed_orient) {
-        speed_orient = speed_orient - step;
-    }
-
-    yaw = std::clamp<double>(yaw, -30.0, 30.0); ;
-    pitch = std::clamp<double>(pitch, 5.0, 55.0);
-    speed = std::clamp<double>(speed, 8.0, 22.0);
-    speed_orient = std::clamp<double>(speed_orient, 20.0, 100.0);
-
-
-    previousDir = shotSets.direction;
-
-    CalculDir();
-
-    if (previousDir != shotSets.direction) {
-        std::cout << "direction : "
-            << shotSets.direction.x
-            << ", "
-            << shotSets.direction.y
-            << ", "
-            << shotSets.direction.z
-            << std::endl;
-
-        std::cout << "speed_orient : " << speed_orient<< std::endl;
+    if (_input.select_heavy_2)
+    {
+        m_shot_settings.projectile_kind = ProjectileKind::kHeavy;
     }
     
 }

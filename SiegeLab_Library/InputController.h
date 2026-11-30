@@ -3,6 +3,13 @@
 
 #include "raylib.h"
 
+/*enum class E_Key {
+	A = 0,
+	Count
+};
+
+int g_keyLinks[E_Key::Count] = { KEY_A }*/
+
 struct InputSnapshot
 {
 	bool    right_mouse_down = false;

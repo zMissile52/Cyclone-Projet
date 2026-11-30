@@ -9,7 +9,7 @@
 namespace
 {
 
-constexpr double kMinYawDeg = -30.0;
+static constexpr double kMinYawDeg = -30.0;
 constexpr double kMaxYawDeg = 30.0;
 constexpr double kMinPitchDeg = 5.0;
 constexpr double kMaxPitchDeg = 55.0;

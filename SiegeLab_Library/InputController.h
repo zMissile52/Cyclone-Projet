@@ -30,19 +30,7 @@ struct InputSnapshot
 	bool is_key_down[(int)E_Key::Count] = { false };
 	bool is_key_pressed[(int)E_Key::Count] = { false };
 
-
-
 	bool    reset_camera = false;
-
-	bool    move_left_a = false;
-	bool    move_right_d = false;
-	bool    pitch_up_w = false;
-	bool    pitch_down_s = false;
-	bool    speed_down_q = false;
-	bool    speed_up_e = false;
-
-	bool    select_standard_1 = false;
-	bool    select_heavy_2 = false;
 	bool    fire_pressed_space = false;
 };
 

@@ -16,8 +16,8 @@ protected:
 
         if (_azimuth_deg != 0.0)
         {
-            input.move_right_d = _azimuth_deg > 0.0;
-            input.move_left_a = _azimuth_deg < 0.0;
+            input.is_key_down[(int)E_Key::D] = _azimuth_deg > 0.0;
+            input.is_key_down[(int)E_Key::A] = _azimuth_deg < 0.0;
             _launcher.Aim(input, static_cast<float>(std::abs(_azimuth_deg) / 90.0));
             input = {};
         }
@@ -25,8 +25,8 @@ protected:
         const double elevation_delta = _elevation_deg - 5.0;
         if (elevation_delta != 0.0)
         {
-            input.pitch_up_w = elevation_delta > 0.0;
-            input.pitch_down_s = elevation_delta < 0.0;
+            input.is_key_down[(int)E_Key::W] = elevation_delta > 0.0;
+            input.is_key_down[(int)E_Key::S] = elevation_delta < 0.0;
             _launcher.Aim(input, static_cast<float>(std::abs(elevation_delta) / 90.0));
             input = {};
         }
@@ -34,8 +34,8 @@ protected:
         const double speed_delta = _speed_mps - 8.0;
         if (speed_delta != 0.0)
         {
-            input.speed_up_e = speed_delta > 0.0;
-            input.speed_down_q = speed_delta < 0.0;
+            input.is_key_down[(int)E_Key::E] = speed_delta > 0.0;
+            input.is_key_down[(int)E_Key::Q] = speed_delta < 0.0;
             _launcher.Aim(input, static_cast<float>(std::abs(speed_delta) / 10.0));
         }
         else

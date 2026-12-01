@@ -43,7 +43,7 @@ void Launcher::UpdateAnglesAndSpeed(const InputSnapshot& _input, float _dt)
         { E_Key::D,m_yaw_deg, step_deg, kMinYawDeg, kMaxYawDeg },
         { E_Key::W,m_pitch_deg, step_deg, kMinPitchDeg, kMaxPitchDeg },
         { E_Key::S,m_pitch_deg, - step_deg, kMinPitchDeg, kMaxPitchDeg },
-        { E_Key::Q,m_speed_mps, step_speed, kMinSpeedMps, kMaxSpeedMps },
+        { E_Key::Q,m_speed_mps, - step_speed, kMinSpeedMps, kMaxSpeedMps },
         { E_Key::E,m_speed_mps, step_speed, kMinSpeedMps, kMaxSpeedMps },
     };
 

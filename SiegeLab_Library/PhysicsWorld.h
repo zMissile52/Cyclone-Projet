@@ -38,12 +38,6 @@ public:
 private:
 	std::vector<PhysicsRegistration> m_registrations;
 	std::vector < cyclone::CollisionPlane > m_planes;
-
-	void IntegrateBodies(double _dt);
-	void UpdateColliders();
-	void DetectAllContacts();
-	void ResolveContacts();
-	void RefreshTransforms();
 };
 
 #endif

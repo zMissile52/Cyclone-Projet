@@ -17,7 +17,7 @@ constexpr double kMinSpeedMps = 8.0;
 constexpr double kMaxSpeedMps = 22.0;
 constexpr double kSpeedAdjustRate = 10.0;
 
-}  // namespace
+}
 
 void Launcher::Aim(const InputSnapshot& _input, float _dt)
 {
@@ -89,15 +89,7 @@ void Launcher::UpdateDirection()
 
 void Launcher::Draw() const
 {
-    const ::Vector3 start_point{ -8.0f, 1.0f, 0.0f };
+    const ::Vector3 start_point{ -5.25f, 0.75f, 0.0f };
     const cyclone::Vector3& direction = m_shot_settings.direction;
-    constexpr float line_length = 10.0f;
-    const ::Vector3 end_point{
-        start_point.x + static_cast<float>(direction.x) * line_length,
-        start_point.y + static_cast<float>(direction.y) * line_length,
-        start_point.z + static_cast<float>(direction.z) * line_length
-    };
-
-    DrawLine3D(start_point, end_point, RED);
     DrawCube(start_point, 0.5f, 1.5f, 0.5f, BLUE);
 }

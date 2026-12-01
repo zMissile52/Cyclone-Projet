@@ -63,10 +63,24 @@ void PhysicsWorld::unregisterObject(EntityId _id)
 
 void PhysicsWorld::step(float _dt)
 {
-
+	IntegrateBodies(_dt);
+	UpdateColliders();
+	DetectAllContacts();
+	
 }
 
 void PhysicsWorld::reset()
 {
 	//TODO
+}
+
+void PhysicsWorld::IntegrateBodies(double _dt)
+{
+	for (PhysicsRegistration& item : m_registrations) 
+	{
+		if (item.bodyptr != nullptr && item.bodyptr->getInverseMass() > 0.0)
+		{
+			item.bodyptr->integrate(_dt);
+		}
+	}
 }

@@ -77,7 +77,6 @@ TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)
 {
 	Launcher launcher;
 	AimAt(launcher, 0.0, 30.0, 8.0);
-
 	const cyclone::Vector3 direction = launcher.GetShotSettings().direction;
 	const cyclone::Vector3 expected = ExpectedDirection(0.0, 30.0);
 	EXPECT_TRUE(Ecart(direction, expected));
@@ -161,9 +160,28 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }
 
+//Test TrajectoryPredictor
+
 TEST(TrajectoryPredictor, StartsAtLauncher)
 {
 	TrajectoryPredictor predictor;
 	ShotSettings settings{};
-	settings.origin = cyclone::Vector3(-8.0, 1.0, 0.0);
+	settings.origin = cyclone::Vector3(-8.0f, 1.0f, 0.0f);
+	settings.direction = cyclone::Vector3(10.0f, 5.0f, 0.0f);
+	settings.speed = 1.0f;
+	settings.projectile_kind = ProjectileKind::kStandard;
+
+	cyclone::CollisionPlane plane{};
+	plane.direction = cyclone::Vector3(0.0f, 1.0f, 0.0f);
+	plane.offset = 0.0f;
+
+	const cyclone::CollisionPlane ground = plane;
+	const TrajectoryResult result = predictor.predictUntilFirstContact(
+		settings, nullptr, &ground, 0, 20, 1.0f / 60.0f);
+
+	ASSERT_GE(result.point_count, 1);
+	EXPECT_NEAR(result.points[0].x, -8.0f, 1e-4f);
+	EXPECT_NEAR(result.points[0].y, 1.0f, 1e-4f);
+	EXPECT_NEAR(result.points[0].z, 0.0f, 1e-4f);
 }
+

@@ -30,10 +30,6 @@ void Projectile::Draw() const
     DrawSphere(draw_pos, static_cast<float>(m_sphere.radius), DARKGRAY);
 }
 
-void Projectile::RegisterPhysics(SceneObjects& /*_world*/)
-{
-}
-
 void Projectile::ConfigureSphereBody(cyclone::real _mass,
     cyclone::real _radius)
 {

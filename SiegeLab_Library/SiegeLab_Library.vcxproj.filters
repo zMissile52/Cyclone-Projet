@@ -69,19 +69,10 @@
     <ClInclude Include="CollisionEventGenerator.h">
       <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsRegistration.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
     <ClInclude Include="CollisionEventDispatcher.h">
       <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
     </ClInclude>
     <ClInclude Include="ICollisionListener.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="CollisionSphere.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="CollisionBox.h">
       <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
     </ClInclude>
   </ItemGroup>
@@ -122,19 +113,7 @@
     <ClCompile Include="CollisionEventGenerator.cpp">
       <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsRegistration.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
     <ClCompile Include="CollisionEventDispatcher.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="ICollisionListener.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="CollisionSphere.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="CollisionBox.cpp">
       <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
   </ItemGroup>

@@ -77,7 +77,6 @@ TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)
 {
 	Launcher launcher;
 	AimAt(launcher, 0.0, 30.0, 8.0);
-
 	const cyclone::Vector3 direction = launcher.GetShotSettings().direction;
 	const cyclone::Vector3 expected = ExpectedDirection(0.0, 30.0);
 	EXPECT_TRUE(Ecart(direction, expected));
@@ -160,3 +159,5 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }
+
+//Test TrajectoryPredictor

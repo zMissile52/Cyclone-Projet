@@ -17,7 +17,7 @@ enum class E_Key {
 	Count
 };
 
-int g_keyLinks[(int)E_Key::Count] = { 
+inline int g_keyLinks[(int)E_Key::Count] = { 
 	KEY_A, KEY_D, KEY_W, KEY_S,
 	KEY_Q, KEY_E, KEY_ONE, KEY_TWO, KEY_SPACE, KEY_R
 };
@@ -32,18 +32,18 @@ struct InputSnapshot
 
 
 
-	//bool    reset_camera = false;
+	bool    reset_camera = false;
 
-	//bool    move_left_a = false;
-	//bool    move_right_d = false;
-	//bool    pitch_up_w = false;
-	//bool    pitch_down_s = false;
-	//bool    speed_down_q = false;
-	//bool    speed_up_e = false;
+	bool    move_left_a = false;
+	bool    move_right_d = false;
+	bool    pitch_up_w = false;
+	bool    pitch_down_s = false;
+	bool    speed_down_q = false;
+	bool    speed_up_e = false;
 
-	//bool    select_standard_1 = false;
-	//bool    select_heavy_2 = false;
-	//bool    fire_pressed_space = false;
+	bool    select_standard_1 = false;
+	bool    select_heavy_2 = false;
+	bool    fire_pressed_space = false;
 };
 
 class InputController

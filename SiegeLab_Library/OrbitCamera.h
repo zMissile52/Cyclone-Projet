@@ -3,7 +3,6 @@
 
 #include "raylib.h"
 #include "ICameraController.h"
-#include "InputController.h"
 
 class OrbitCamera : public ICameraController
 {

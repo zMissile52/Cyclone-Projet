@@ -2,7 +2,7 @@
 #define SIEGELAB_LIBRARY_LAUNCHER_H_
 
 #include <cyclone/core.h>
-
+#include <functional>
 #include "InputController.h"
 #include "ShotSettings.h"
 
@@ -17,6 +17,7 @@ public:
 
 private:
     void UpdateAnglesAndSpeed(const InputSnapshot& _input, float _dt);
+    void UpdateProjectKind(const InputSnapshot& _input);
     void UpdateDirection();
 
     double m_yaw_deg = 0.0;
@@ -24,11 +25,13 @@ private:
     double m_speed_mps = 8.0;
     double m_turn_rate_deg_per_sec = 90.0;
     ShotSettings m_shot_settings{};
-
-    E_Key m_key_down_used[6] = { E_Key::A, E_Key::D,
-        E_Key::W, E_Key::S, E_Key::Q, E_Key::E, };
-
-
+    static const int nbKeysDown = 6;
+    
+    static const int nbKeysPressed = 2;
+    E_Key m_key_pressed_used[nbKeysPressed] = {E_Key::ONE, E_Key::TWO};
 };
 
+
 #endif
+
+

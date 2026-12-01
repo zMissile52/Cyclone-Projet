@@ -23,6 +23,7 @@ struct PhysicsRegistration
 
 class PhysicsWorld
 {
+	friend class PhysicsWorldTest;
 public:
 	void registerSphere(EntityId _id, 
 						cyclone::RigidBody& _body, 
@@ -36,8 +37,11 @@ public:
 	void reset();
 
 private:
-	std::vector<PhysicsRegistration> m_registrations;
-	std::vector < cyclone::CollisionPlane > m_planes;
+	
+	PhysicsRegistration* m_registrations;
+	int m_nbRegister = 0;
+	cyclone::CollisionPlane* m_planes;
+	int m_nbPlane = 0;
 };
 
 #endif

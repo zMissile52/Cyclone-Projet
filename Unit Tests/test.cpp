@@ -71,3 +71,7 @@ TEST(ObjectPool, ClearInvalidatesHandles) {
 	EXPECT_EQ(30, pool.Get(c));
 }
 
+
+TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
+
+}

@@ -9,6 +9,6 @@
 #include <cyclone/cyclone.h>
 #include <ObjectPool.h>
 #include <Launcher.h>
-#include "LauncherTest.inl"
+#include "UtilTest.inl"
 #include <OrbitCamera.h>
 #include <TrajectoryPredictor.h>

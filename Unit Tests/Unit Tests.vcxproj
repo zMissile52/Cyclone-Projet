@@ -99,7 +99,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="LauncherTest.inl" />
+    <ClInclude Include="UtilTest.inl" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>

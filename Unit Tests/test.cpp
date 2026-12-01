@@ -73,7 +73,7 @@ TEST(ObjectPool, ClearInvalidatesHandles) {
 
 //Test Launcher
 
-TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)
+TEST_F(UtilTest, ZeroAzimuthHasNoZComponent)
 {
 	Launcher launcher;
 	AimAt(launcher, 0.0, 30.0, 8.0);
@@ -83,7 +83,7 @@ TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)
 	EXPECT_NEAR(0.0, direction.z, kTolerance);
 }
 
-TEST_F(LauncherTest, DirectionIsNormalized)
+TEST_F(UtilTest, DirectionIsNormalized)
 {
 	Launcher positive_azimuth;
 	AimAt(positive_azimuth, 30.0, 30.0, 8.0);
@@ -100,7 +100,7 @@ TEST_F(LauncherTest, DirectionIsNormalized)
 		kTolerance);
 }
 
-TEST_F(LauncherTest, ParametersAreClamped)
+TEST_F(UtilTest, ParametersAreClamped)
 {
 	Launcher launcher;
 	AimAt(launcher, 45.0, -10.0, 30.0);
@@ -110,7 +110,7 @@ TEST_F(LauncherTest, ParametersAreClamped)
 	EXPECT_DOUBLE_EQ(22.0, launcher.GetShotSettings().speed);
 }
 
-TEST_F(LauncherTest, AimIsIndependentFromCamera)
+TEST_F(UtilTest, AimIsIndependentFromCamera)
 {
 	Launcher launcher;
 	AimAt(launcher, 20.0, 30.0, 8.0);
@@ -137,7 +137,7 @@ TEST_F(LauncherTest, AimIsIndependentFromCamera)
 	EXPECT_GT(camera_position_delta, kTolerance);
 }
 
-TEST_F(LauncherTest, SelectsConcreteProjectileKind)
+TEST_F(UtilTest, SelectsConcreteProjectileKind)
 {
 	Launcher launcher;
 	AimAt(launcher, 20.0, 30.0, 16.0);

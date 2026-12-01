@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-class LauncherTest : public ::testing::Test
+class UtilTest : public ::testing::Test
 {
 protected:
     static constexpr double kTolerance = 1e-4;
@@ -62,4 +62,10 @@ protected:
             && std::abs(_actual.y - _expected.y) <= kTolerance
             && std::abs(_actual.z - _expected.z) <= kTolerance;
     }
+
+
+
+    // OrbitCamera
+    void Set_Yaw(OrbitCamera _cam, float _y) { _cam.m_yaw = _y; };
+    float Get_Yaw(OrbitCamera _cam, float _y) { _cam.m_yaw = _y; };
 };

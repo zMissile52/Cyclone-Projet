@@ -160,3 +160,10 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }
+
+TEST(TrajectoryPredictor, StartsAtLauncher)
+{
+	TrajectoryPredictor predictor;
+	ShotSettings settings{};
+	settings.origin = cyclone::Vector3(-8.0, 1.0, 0.0);
+}

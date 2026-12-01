@@ -11,3 +11,4 @@
 #include <Launcher.h>
 #include "LauncherTest.inl"
 #include <OrbitCamera.h>
+#include <TrajectoryPredictor.h>

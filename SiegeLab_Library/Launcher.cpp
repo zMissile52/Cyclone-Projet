@@ -16,7 +16,7 @@ constexpr double kMinSpeedMps = 8.0;
 constexpr double kMaxSpeedMps = 22.0;
 constexpr double kSpeedAdjustRate = 10.0;
 
-}  // namespace
+}
 
 void Launcher::Aim(const InputSnapshot& _input, float _dt)
 {

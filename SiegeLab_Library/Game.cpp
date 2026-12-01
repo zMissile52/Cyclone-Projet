@@ -11,10 +11,10 @@
 #include "Launcher.h"
 #include "OrbitCamera.h"
 #include "StandardProjectile.h"
+#include "TrajectoryPredictor.h"
 
 namespace
 {
-
     constexpr float kFixedDt = 1.0f / 60.0f;
     constexpr int kMaxContacts = 16;
 
@@ -45,8 +45,7 @@ namespace
             sphere.calculateInternals();
         }
     }
-
-}  // namespace
+}
 
 void Game::Run()
 {
@@ -56,6 +55,7 @@ void Game::Run()
     InputController input;
     OrbitCamera camera;
     Launcher launcher;
+    TrajectoryPredictor predictor;
     cyclone::ContactResolver resolver(32);
     StandardProjectile std_proj;
     HeavyProjectile heavy_proj;
@@ -68,15 +68,20 @@ void Game::Run()
         const InputSnapshot snap = input.Capture();
         camera.update(snap, frame_dt);
         launcher.Aim(snap, frame_dt);
+        ShotSettings aim_settings = launcher.GetShotSettings();
+        aim_settings.origin = cyclone::Vector3(-5.25, 0.75, 0.0);
+        cyclone::CollisionPlane ground;
+        ground.direction = cyclone::Vector3(0.0, 1.0, 0.0);
+        ground.offset = 0.0;
+        const TrajectoryResult trajectory = predictor.predictUntilFirstContact(
+            aim_settings, nullptr, &ground, 0, 120, kFixedDt);
 
         if (snap.fire_pressed_space)
         {
-            ShotSettings settings = launcher.GetShotSettings();
-            settings.origin = cyclone::Vector3(-8.0, 1.0, 0.0);
-            active_proj = (settings.projectile_kind == ProjectileKind::kHeavy)
+            active_proj = (aim_settings.projectile_kind == ProjectileKind::kHeavy)
                 ? static_cast<Projectile*>(&heavy_proj)
                 : static_cast<Projectile*>(&std_proj);
-            active_proj->Fire(settings);
+            active_proj->Fire(aim_settings);
         }
 
         accumulator += frame_dt;
@@ -96,6 +101,7 @@ void Game::Run()
         {
             active_proj->Draw();
         }
+        predictor.DrawTrajectory(trajectory);
         launcher.Draw();
         DrawGrid(10, 1.0f);
         EndMode3D();

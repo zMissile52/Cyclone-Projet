@@ -13,7 +13,7 @@ void OrbitCamera::update(const InputSnapshot& _input, float _dt)
     if (_input.right_mouse_down) {
         m_yaw += _input.mouse_delta.x * m_degrees_per_pixel;
         m_pitch -= _input.mouse_delta.y * m_degrees_per_pixel;
-        m_pitch = std::clamp(m_pitch, 0.0f, 90.0f);
+        m_pitch = std::clamp(m_pitch, 0.0f, 89.99f);
     }
 
     const float yaw_rad = m_yaw * DEG2RAD;

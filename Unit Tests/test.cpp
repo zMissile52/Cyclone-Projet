@@ -161,3 +161,27 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 }
 
 //Test TrajectoryPredictor
+
+TEST(TrajectoryPredictor, StartsAtLauncher)
+{
+	TrajectoryPredictor predictor;
+	ShotSettings settings{};
+	settings.origin = cyclone::Vector3(-8.0f, 1.0f, 0.0f);
+	settings.direction = cyclone::Vector3(10.0f, 5.0f, 0.0f);
+	settings.speed = 1.0f;
+	settings.projectile_kind = ProjectileKind::kStandard;
+
+	cyclone::CollisionPlane plane{};
+	plane.direction = cyclone::Vector3(0.0f, 1.0f, 0.0f);
+	plane.offset = 0.0f;
+
+	const cyclone::CollisionPlane ground = plane;
+	const TrajectoryResult result = predictor.predictUntilFirstContact(
+		settings, nullptr, &ground, 0, 20, 1.0f / 60.0f);
+
+	ASSERT_GE(result.point_count, 1);
+	EXPECT_NEAR(result.points[0].x, -8.0f, 1e-4f);
+	EXPECT_NEAR(result.points[0].y, 1.0f, 1e-4f);
+	EXPECT_NEAR(result.points[0].z, 0.0f, 1e-4f);
+}
+

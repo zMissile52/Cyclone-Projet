@@ -1,5 +1,5 @@
 #pragma once
 class PhysicsWorldTest : public::testing::Test {
 public:
-	int GetRegisterNB() { return m_nbRegister; };
+	int GetRegisterNB(PhysicsWorld _pw) { return _pw.m_nbRegister; };
 };

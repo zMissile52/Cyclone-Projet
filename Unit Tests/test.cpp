@@ -187,5 +187,22 @@ TEST(TrajectoryPredictor, StartsAtLauncher)
 
 
 TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
+	PhysicsWorld pw;
+	ObjectPool<cyclone::CollisionPrimitive, 1> objects;
 
+	cyclone::CollisionBox box = cyclone::CollisionBox{};
+	
+	EntityId id_a = objects.Create(box);
+	EXPECT_EQ(0, GetRegisterNB(pw));
+
+
+	cyclone::CollisionBox cb = static_cast<cyclone::CollisionBox>
+		(objects.Get(id_a));
+	pw.registerBox(id_a, *objects.Get(id_a).body, cb);
+
+	EXPECT_EQ(1, GetRegisterNB(pw));
+
+	pw.unregisterObject(id_a);
+
+	EXPECT_EQ(0, GetRegisterNB(pw));
 }

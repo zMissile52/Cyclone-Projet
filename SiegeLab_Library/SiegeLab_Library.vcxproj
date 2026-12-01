@@ -160,10 +160,12 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameEntity.h" />
+    <ClInclude Include="GhostBody.h" />
     <ClInclude Include="ICameraController.h" />
     <ClInclude Include="ICollisionListener.h" />
     <ClInclude Include="InputController.h" />
     <ClInclude Include="HeavyProjectile.h" />
+    <ClInclude Include="Launcher.h" />
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
@@ -171,6 +173,8 @@
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="SceneObjects.h" />
     <ClInclude Include="StandardProjectile.h" />
+    <ClInclude Include="ShotSettings.h" />
+    <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
@@ -179,6 +183,7 @@
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="HeavyProjectile.cpp" />
+    <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="ObjectPool.cpp" />
     <ClCompile Include="OrbitCamera.cpp" />
     <ClCompile Include="pch.cpp">
@@ -191,6 +196,7 @@
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObjects.cpp" />
     <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">

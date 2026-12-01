@@ -1,25 +1,29 @@
-#pragma once
+#ifndef SIEGELAB_LIBRARY_PROJECTILE_H_
+#define SIEGELAB_LIBRARY_PROJECTILE_H_
+
+#include <cyclone/collide_fine.h>
+#include <cyclone/core.h>
+#include <cyclone/precision.h>
+
 #include "GameEntity.h"
 #include "SceneObjects.h"
-#include <cyclone/particle.h>
-
-struct Settings {
-
-};
+#include "ShotSettings.h"
 
 class Projectile : public GameEntity
 {
 public:
-	virtual void fire(Settings _set) {};
+    void Fire(const ShotSettings& _settings);
+    void Draw() const override;
+    void RegisterPhysics(SceneObjects& _world) override;
+    virtual void ConfigurePhysics() = 0;
+    void ConfigureSphereBody(cyclone::real _mass,
+                             cyclone::real _radius);
 
-	virtual void draw() const = 0;
+    const cyclone::CollisionSphere& GetSphere() const { return m_sphere; }
+    cyclone::CollisionSphere& MutableSphere() { return m_sphere; }
 
-	virtual void registerPhysics(SceneObjects _world) {};
-protected:
-	//TODO CollisionSphere
-	cyclone::Particle p;
-
-	double mass = 0;
-	double radius = 1;
+private:
+    cyclone::CollisionSphere m_sphere{};
 };
 
+#endif

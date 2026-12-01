@@ -3,10 +3,10 @@
 
 #include "raylib.h"
 #include "ICameraController.h"
-#include "InputController.h"
 
 class OrbitCamera : public ICameraController
 {
+	friend class UtilTest;
 public:
 	void update(const InputSnapshot& _input, float _dt) override;
 	Camera3D getCamera() override;

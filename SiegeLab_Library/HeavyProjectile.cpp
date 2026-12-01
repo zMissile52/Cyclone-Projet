@@ -1,7 +1,6 @@
 #include "HeavyProjectile.h"
 
-void HeavyProjectile::configurePhysics()
+void HeavyProjectile::ConfigurePhysics()
 {
-	mass = 2;
-	radius = 0.36;
+	ConfigureSphereBody(2.0f, 0.36f);
 }

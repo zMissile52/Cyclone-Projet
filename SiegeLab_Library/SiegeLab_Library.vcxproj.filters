@@ -42,18 +42,6 @@
     <ClInclude Include="ObjectPool.h">
       <Filter>Fichiers d'en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="CameraManager.h">
-      <Filter>Fichiers d'en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="ICameraController.h">
-      <Filter>Fichiers d'en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="OrbitCamera.h">
-      <Filter>Fichiers d'en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="InputController.h">
-      <Filter>Fichiers d'en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Projectile.h">
       <Filter>Fichiers d'en-tête</Filter>
     </ClInclude>
@@ -62,6 +50,30 @@
     </ClInclude>
     <ClInclude Include="HeavyProjectile.h">
       <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ICameraController.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="InputController.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="OrbitCamera.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Launcher.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ShotSettings.h">
+      <Filter>Fichiers d'en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="TrajectoryPredictor.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GhostBody.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="PhysicsWorld.h">
       <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
@@ -95,13 +107,22 @@
     <ClCompile Include="OrbitCamera.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="InputController.cpp">
+    <ClCompile Include="CameraManager.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Projectile.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="StandardProjectile.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="InputController.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Projectile.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Launcher.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="HeavyProjectile.cpp">
@@ -116,14 +137,17 @@
     <ClCompile Include="CollisionEventDispatcher.cpp">
       <Filter>Fichiers sources\PhysicsWorld</Filter>
     </ClCompile>
+    <ClCompile Include="TrajectoryPredictor.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
     <None Include="ObjectPool.inl">
       <Filter>Fichiers d'en-tête</Filter>
     </None>
     <None Include="SceneObjects.inl">
       <Filter>Fichiers d'en-tête</Filter>
     </None>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>

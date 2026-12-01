@@ -1,7 +1,6 @@
 #include "StandardProjectile.h"
 
-void StandardProjectile::configurePhysics()
+void StandardProjectile::ConfigurePhysics()
 {
-	mass = 1;
-	radius = 0.28;
+	ConfigureSphereBody(1.0f, 0.28f);
 }

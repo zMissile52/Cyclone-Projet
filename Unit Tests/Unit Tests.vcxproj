@@ -99,7 +99,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="UtilTest.inl" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
@@ -117,6 +116,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="LauncherTest.inl" />
     <None Include="OrbitCameraTest.inl" />
     <None Include="packages.config" />
     <None Include="PhysicsWorldTest.inl" />

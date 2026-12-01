@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-class UtilTest : public ::testing::Test
+class LauncherTest : public ::testing::Test
 {
 protected:
     static constexpr double kTolerance = 1e-4;
@@ -65,7 +65,5 @@ protected:
 
 
 
-    // OrbitCamera
-    void Set_Yaw(OrbitCamera _cam, float _y) { _cam.m_yaw = _y; };
-    float Get_Yaw(OrbitCamera _cam, float _y) { _cam.m_yaw = _y; };
+    
 };

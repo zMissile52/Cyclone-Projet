@@ -1,5 +1,5 @@
-#ifndef SIEGELAB_LIBRARY_PHYSICS_WORLD_H
-#define SIEGELAB_LIBRARY_PHYSICS_WORLD_H
+#ifndef SIEGELAB_LIBRARY_PHYSICS_WORLD_H_
+#define SIEGELAB_LIBRARY_PHYSICS_WORLD_H_
 
 #include <vector>
 #include <cyclone/core.h>

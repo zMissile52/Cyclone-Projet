@@ -1,130 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Aiming">
-      <UniqueIdentifier>{6e267b54-e94a-4072-9ec4-4b2a58a6dfa1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Camera">
-      <UniqueIdentifier>{8bdee732-efc5-4d0c-95ac-1c950aa28708}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Core">
-      <UniqueIdentifier>{03b0b7de-ef62-4115-afd7-736146cd899e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entities">
-      <UniqueIdentifier>{57794963-67d1-423d-bd75-ee1ad67a937c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entities\Projectiles">
-      <UniqueIdentifier>{a3ac3fd7-8079-4d44-a268-6f8f4690757d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Entities\Blocks">
-      <UniqueIdentifier>{e43086e1-16b8-496b-afb8-3bd880d0a85e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Input">
-      <UniqueIdentifier>{f1023e8e-2ff0-4ddc-993a-74c5a192d093}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Level">
-      <UniqueIdentifier>{04971183-eb8d-4f2e-ad01-7f521eead337}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Precompiled">
-      <UniqueIdentifier>{9aa21d2a-a5f7-47d9-84f7-ef703b50fc1b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\PhysicsWorld">
-      <UniqueIdentifier>{cd201872-91fe-4cae-9425-f69260e650e3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\PhysicsWorld">
-      <UniqueIdentifier>{ec20243f-7b64-4fe0-a335-f41f7b901b1b}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="EntityId.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="GameEntity.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectPool.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="SceneObjects.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="CameraManager.h">
-      <Filter>Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="ICameraController.h">
-      <Filter>Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="OrbitCamera.h">
-      <Filter>Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="InputController.h">
-      <Filter>Input</Filter>
-    </ClInclude>
-    <ClInclude Include="Launcher.h">
-      <Filter>Aiming</Filter>
-    </ClInclude>
-    <ClInclude Include="ShotSettings.h">
-      <Filter>Aiming</Filter>
-    </ClInclude>
-    <ClInclude Include="GhostBody.h">
-      <Filter>Aiming</Filter>
-    </ClInclude>
-    <ClInclude Include="TrajectoryPredictor.h">
-      <Filter>Aiming</Filter>
-    </ClInclude>
-    <ClInclude Include="Block.h">
-      <Filter>Entities\Blocks</Filter>
-    </ClInclude>
-    <ClInclude Include="CubeBlock.h">
-      <Filter>Entities\Blocks</Filter>
-    </ClInclude>
-    <ClInclude Include="PillarBlock.h">
-      <Filter>Entities\Blocks</Filter>
-    </ClInclude>
-    <ClInclude Include="Projectile.h">
-      <Filter>Entities\Projectiles</Filter>
-    </ClInclude>
-    <ClInclude Include="StandardProjectile.h">
-      <Filter>Entities\Projectiles</Filter>
-    </ClInclude>
-    <ClInclude Include="HeavyProjectile.h">
-      <Filter>Entities\Projectiles</Filter>
-    </ClInclude>
-    <ClInclude Include="LevelBuilder.h">
-      <Filter>Level</Filter>
-    </ClInclude>
-    <ClInclude Include="pch.h">
-      <Filter>Precompiled</Filter>
-    </ClInclude>
-    <ClInclude Include="framework.h">
-      <Filter>Precompiled</Filter>
-    </ClInclude>
-    <ClInclude Include="PhysicsWorld.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="CollisionEventGenerator.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="CollisionEventDispatcher.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="ICollisionListener.h">
-      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
-    </ClInclude>
-    <ClInclude Include="Game.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="CameraManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Projectile.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="SceneObjects.cpp">
       <Filter>Core</Filter>
-    </ClCompile>
-    <ClCompile Include="InputController.cpp">
-      <Filter>Input</Filter>
     </ClCompile>
     <ClCompile Include="CameraManager.cpp">
       <Filter>Camera</Filter>
@@ -132,11 +11,17 @@
     <ClCompile Include="OrbitCamera.cpp">
       <Filter>Camera</Filter>
     </ClCompile>
-    <ClCompile Include="TrajectoryPredictor.cpp">
-      <Filter>Aiming</Filter>
+    <ClCompile Include="InputController.cpp">
+      <Filter>Input</Filter>
     </ClCompile>
-    <ClCompile Include="Launcher.cpp">
-      <Filter>Entities\Blocks</Filter>
+    <ClCompile Include="CollisionEventDispatcher.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionEventGenerator.cpp">
+      <Filter>Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp">
+      <Filter>Physics</Filter>
     </ClCompile>
     <ClCompile Include="Block.cpp">
       <Filter>Entities\Blocks</Filter>
@@ -146,6 +31,12 @@
     </ClCompile>
     <ClCompile Include="PillarBlock.cpp">
       <Filter>Entities\Blocks</Filter>
+    </ClCompile>
+    <ClCompile Include="Launcher.cpp">
+      <Filter>Aiming</Filter>
+    </ClCompile>
+    <ClCompile Include="TrajectoryPredictor.cpp">
+      <Filter>Aiming</Filter>
     </ClCompile>
     <ClCompile Include="HeavyProjectile.cpp">
       <Filter>Entities\Projectiles</Filter>
@@ -159,29 +50,127 @@
     <ClCompile Include="LevelBuilder.cpp">
       <Filter>Level</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsWorld.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="CollisionEventGenerator.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="CollisionEventDispatcher.cpp">
-      <Filter>Fichiers sources\PhysicsWorld</Filter>
-    </ClCompile>
-    <ClCompile Include="TrajectoryPredictor.cpp">
-      <Filter>Fichiers sources</Filter>
     <ClCompile Include="pch.cpp">
       <Filter>Precompiled</Filter>
     </ClCompile>
-    <ClCompile Include="Game.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
-    <None Include="ObjectPool.inl">
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="EntityId.h">
       <Filter>Core</Filter>
-    </None>
+    </ClInclude>
+    <ClInclude Include="GameEntity.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjects.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectPool.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ICameraController.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="InputController.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventDispatcher.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventGenerator.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="ICollisionListener.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsWorld.h">
+      <Filter>Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="OrbitCamera.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Block.h">
+      <Filter>Entities\Blocks</Filter>
+    </ClInclude>
+    <ClInclude Include="CubeBlock.h">
+      <Filter>Entities\Blocks</Filter>
+    </ClInclude>
+    <ClInclude Include="PillarBlock.h">
+      <Filter>Entities\Blocks</Filter>
+    </ClInclude>
+    <ClInclude Include="GhostBody.h">
+      <Filter>Aiming</Filter>
+    </ClInclude>
+    <ClInclude Include="Launcher.h">
+      <Filter>Aiming</Filter>
+    </ClInclude>
+    <ClInclude Include="ShotSettings.h">
+      <Filter>Aiming</Filter>
+    </ClInclude>
+    <ClInclude Include="TrajectoryPredictor.h">
+      <Filter>Entities\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="HeavyProjectile.h">
+      <Filter>Entities\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="Projectile.h">
+      <Filter>Entities\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="StandardProjectile.h">
+      <Filter>Entities\Projectiles</Filter>
+    </ClInclude>
+    <ClInclude Include="LevelBuilder.h">
+      <Filter>Level</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>Precompiled</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Precompiled</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
     <None Include="SceneObjects.inl">
       <Filter>Core</Filter>
     </None>
+    <None Include="ObjectPool.inl">
+      <Filter>Core</Filter>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Core">
+      <UniqueIdentifier>{7d710548-8229-46b3-9bf4-450dfbf0c98c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Physics">
+      <UniqueIdentifier>{8a2aa641-0f42-4d7a-9db9-39df6feaf758}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{1c2b6a56-f74b-480b-baa4-932166e6bd4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{ee767197-7642-40a3-9b6d-1693f74bb040}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Aiming">
+      <UniqueIdentifier>{737a8ec5-f0b8-4cb1-848d-7e023980bc7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entities">
+      <UniqueIdentifier>{1446762a-9090-42c9-b48d-2fdabf25e879}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Level">
+      <UniqueIdentifier>{dbc9cb29-8d98-4f5e-937b-cae2f12d71e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entities\Projectiles">
+      <UniqueIdentifier>{dca4ee08-34cd-4dba-8db8-5e5b008bb9a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entities\Blocks">
+      <UniqueIdentifier>{76ba1db8-7ee2-49ba-9508-cb6292dbebca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Precompiled">
+      <UniqueIdentifier>{bc8d026b-1443-43e2-9aad-f9187fe5cea2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>

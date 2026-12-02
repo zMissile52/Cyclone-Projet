@@ -4,7 +4,7 @@
 #include "EntityId.h"
 #include "SceneObjects.h"
 
-struct BlockId 
+struct PillarCubeId 
 {
 	EntityId pillar;
 	EntityId cube;
@@ -13,7 +13,7 @@ struct BlockId
 class LevelBuilder
 {
 public:
-	BlockId BuildPillarCube(SceneObjects& _scene) const;
+	PillarCubeId BuildPillarCube(SceneObjects& _scene) const;
 };
 
 #endif

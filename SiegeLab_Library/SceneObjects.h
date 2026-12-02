@@ -21,7 +21,7 @@ public:
 	void flushRemovals();
 
 private:
-	ObjectPool<GameEntity*, 20> gameObjects;
+	ObjectPool<GameEntity, 20> gameObjects;
 };
 
 #endif

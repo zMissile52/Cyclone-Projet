@@ -28,6 +28,12 @@
     <Filter Include="Precompiled">
       <UniqueIdentifier>{9aa21d2a-a5f7-47d9-84f7-ef703b50fc1b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\PhysicsWorld">
+      <UniqueIdentifier>{cd201872-91fe-4cae-9425-f69260e650e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\PhysicsWorld">
+      <UniqueIdentifier>{ec20243f-7b64-4fe0-a335-f41f7b901b1b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EntityId.h">
@@ -93,6 +99,18 @@
     <ClInclude Include="framework.h">
       <Filter>Precompiled</Filter>
     </ClInclude>
+    <ClInclude Include="PhysicsWorld.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventGenerator.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionEventDispatcher.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
+    <ClInclude Include="ICollisionListener.h">
+      <Filter>Fichiers d%27en-tête\PhysicsWorld</Filter>
+    </ClInclude>
     <ClInclude Include="Game.h" />
   </ItemGroup>
   <ItemGroup>
@@ -141,6 +159,17 @@
     <ClCompile Include="LevelBuilder.cpp">
       <Filter>Level</Filter>
     </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionEventGenerator.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionEventDispatcher.cpp">
+      <Filter>Fichiers sources\PhysicsWorld</Filter>
+    </ClCompile>
+    <ClCompile Include="TrajectoryPredictor.cpp">
+      <Filter>Fichiers sources</Filter>
     <ClCompile Include="pch.cpp">
       <Filter>Precompiled</Filter>
     </ClCompile>

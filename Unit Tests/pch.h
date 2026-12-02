@@ -14,4 +14,9 @@
 #include <Launcher.h>
 #include "LauncherTest.inl"
 #include <OrbitCamera.h>
+#include "OrbitCameraTest.inl"
 #include <TrajectoryPredictor.h>
+#include <PhysicsWorld.h>
+#include "PhysicsWorldTest.inl"
+#include <ObjectPool.h>
+#include "ObjectPoolTest.inl"

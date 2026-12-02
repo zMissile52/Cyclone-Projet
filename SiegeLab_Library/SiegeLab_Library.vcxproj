@@ -155,6 +155,8 @@
   <ItemGroup>
     <ClInclude Include="Block.h" />
     <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="CollisionEventDispatcher.h" />
+    <ClInclude Include="CollisionEventGenerator.h" />
     <ClInclude Include="CubeBlock.h" />
     <ClInclude Include="EntityId.h" />
     <ClInclude Include="framework.h" />
@@ -162,6 +164,7 @@
     <ClInclude Include="GameEntity.h" />
     <ClInclude Include="GhostBody.h" />
     <ClInclude Include="ICameraController.h" />
+    <ClInclude Include="ICollisionListener.h" />
     <ClInclude Include="InputController.h" />
     <ClInclude Include="HeavyProjectile.h" />
     <ClInclude Include="Launcher.h" />
@@ -169,6 +172,7 @@
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PhysicsWorld.h" />
     <ClInclude Include="PillarBlock.h" />
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="SceneObjects.h" />
@@ -179,6 +183,8 @@
   <ItemGroup>
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CollisionEventDispatcher.cpp" />
+    <ClCompile Include="CollisionEventGenerator.cpp" />
     <ClCompile Include="CubeBlock.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputController.cpp" />
@@ -192,6 +198,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp" />
     <ClCompile Include="PillarBlock.cpp" />
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObjects.cpp" />

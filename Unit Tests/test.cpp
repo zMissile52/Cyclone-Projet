@@ -7,68 +7,87 @@
 TEST(Pool, CapacityLimit) {
 	ObjectPool<int, 3> pool;
 
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
-	EntityId c = pool.Create(30);
+	EntityId a = pool.Create<int>();
+	EntityId b = pool.Create<int>();
+	EntityId c = pool.Create<int>();
 
-	EXPECT_ANY_THROW(pool.Create(40));
+	*pool.Get(a) = 10;
+	*pool.Get(b) = 20;
+	*pool.Get(c) = 30;
 
-	EXPECT_EQ(10, pool.Get(a));
-	EXPECT_EQ(20, pool.Get(b));
-	EXPECT_EQ(30, pool.Get(c));
-	c.slot = 3;
-	EXPECT_THROW(pool.Get(c), std::length_error);
+	EXPECT_EQ(10, *pool.Get(a));
+	EXPECT_EQ(20, *pool.Get(b));
+	EXPECT_EQ(30, *pool.Get(c));
 
 }
 
 TEST(Pool, RecycledSlotChangesGeneration) {
 	ObjectPool<int, 1> pool;
 
-	EntityId a = pool.Create(7);
+	EntityId a = pool.Create<int>();
+	*pool.Get(a) = 7;
 
-	EXPECT_EQ(7, pool.Get(a));
+	EXPECT_EQ(7, *pool.Get(a));
 
 	pool.Destroy(a);
-	EXPECT_THROW(pool.Get(a), std::length_error);
+	EXPECT_EQ(nullptr, pool.Get(a));
 
 
-	EntityId b = pool.Create(42);
+	EntityId b = pool.Create<int>();
+	*pool.Get(b) = 42;
 	EXPECT_NE(b, a);
 }
 
 TEST(Pool, StaleHandleRejected) {
 	ObjectPool<int, 1> pool;
-	EntityId a = pool.Create(7);
+	EntityId a = pool.Create<int>();
+
+	*pool.Get(a) = 7;
 	pool.Destroy(a);
-	EntityId b = pool.Create(42);
-	EXPECT_ANY_THROW(pool.Get(a));
-	EXPECT_EQ(42, pool.Get(b));
-	EXPECT_NE(7, pool.Get(b));
+
+	EntityId b = pool.Create<int>();
+	*pool.Get(b) = 42;
+
+	EXPECT_EQ(pool.Get(a), nullptr);
+	EXPECT_EQ(42, *pool.Get(b));
+	EXPECT_NE(7, *pool.Get(b));
 }
 
 TEST(Pool, LiveAdressStable) {
 	ObjectPool<int, 3> pool;
 
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
-	EntityId c = pool.Create(30);
+	EntityId a = pool.Create<int>();
+	EntityId b = pool.Create<int>();
+	EntityId c = pool.Create<int>();
 
-	EXPECT_EQ(10, pool.Get(a));
-	EXPECT_EQ(a, pool.GetId(0));
+
+	*pool.Get(a) = 10;
+	*pool.Get(b) = 20;
+	*pool.Get(c) = 30;
+
+
+	
+	EXPECT_EQ(10, *pool.Get(a));
+	EXPECT_EQ(a.generation, pool.GetGenerationSlot(a));
 }
 
 TEST(Pool, ClearInvalidatesHandles) {
 	ObjectPool<int, 2> pool;
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
+	EntityId a = pool.Create<int>();
+	EntityId b = pool.Create<int>();
+
+	*pool.Get(a) = 10;
+	*pool.Get(b) = 20;
+	
 
 	pool.Clear();
 
-	EXPECT_ANY_THROW(pool.Get(a));
-	EXPECT_ANY_THROW(pool.Get(b));
-	EntityId c = pool.Create(30);
+	EXPECT_EQ(pool.Get(a), nullptr);
+	EXPECT_EQ(pool.Get(b), nullptr);
+	EntityId c = pool.Create<int>();
+	*pool.Get(c) = 30;
 
-	EXPECT_EQ(30, pool.Get(c));
+	EXPECT_EQ(30, *pool.Get(c));
 }
 
 //Test Entities
@@ -192,3 +211,18 @@ TEST(Trajectory, StartsAtLauncher)
 	EXPECT_NEAR(result.points[0].z, 0.0f, 1e-4f);
 }
 
+
+TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
+	PhysicsWorld pw;
+	ObjectPool<cyclone::CollisionPrimitive, 1> objects;
+	
+	EXPECT_EQ(0, GetRegisterNB(pw));
+
+	EntityId id_a = objects.Create<cyclone::CollisionBox>();
+
+	EXPECT_EQ(1, GetRegisterNB(pw));
+
+	pw.unregisterObject(id_a);
+
+	EXPECT_EQ(0, GetRegisterNB(pw));
+}

@@ -2,9 +2,9 @@
 
 #include <cmath>
 
+// Test Pool
 
-// Test ObjectPool
-TEST(ObjectPool, poolCapacity) {
+TEST(Pool, CapacityLimit) {
 	ObjectPool<int, 3> pool;
 
 	EntityId a = pool.Create(10);
@@ -21,7 +21,7 @@ TEST(ObjectPool, poolCapacity) {
 
 }
 
-TEST(ObjectPool, RecycledSlot) {
+TEST(Pool, RecycledSlotChangesGeneration) {
 	ObjectPool<int, 1> pool;
 
 	EntityId a = pool.Create(7);
@@ -36,7 +36,7 @@ TEST(ObjectPool, RecycledSlot) {
 	EXPECT_NE(b, a);
 }
 
-TEST(ObjectPool, StaleHandleRejected) {
+TEST(Pool, StaleHandleRejected) {
 	ObjectPool<int, 1> pool;
 	EntityId a = pool.Create(7);
 	pool.Destroy(a);
@@ -46,7 +46,7 @@ TEST(ObjectPool, StaleHandleRejected) {
 	EXPECT_NE(7, pool.Get(b));
 }
 
-TEST(ObjectPool, LiveAdressStable) {
+TEST(Pool, LiveAdressStable) {
 	ObjectPool<int, 3> pool;
 
 	EntityId a = pool.Create(10);
@@ -57,7 +57,7 @@ TEST(ObjectPool, LiveAdressStable) {
 	EXPECT_EQ(a, pool.GetId(0));
 }
 
-TEST(ObjectPool, ClearInvalidatesHandles) {
+TEST(Pool, ClearInvalidatesHandles) {
 	ObjectPool<int, 2> pool;
 	EntityId a = pool.Create(10);
 	EntityId b = pool.Create(20);
@@ -69,6 +69,13 @@ TEST(ObjectPool, ClearInvalidatesHandles) {
 	EntityId c = pool.Create(30);
 
 	EXPECT_EQ(30, pool.Get(c));
+}
+
+//Test Entities
+
+TEST(Entities, FactoryCreatesDerivedTypes) 
+{
+	
 }
 
 //Test Launcher
@@ -160,9 +167,9 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }
 
-//Test TrajectoryPredictor
+//Test Trajectory
 
-TEST(TrajectoryPredictor, StartsAtLauncher)
+TEST(Trajectory, StartsAtLauncher)
 {
 	TrajectoryPredictor predictor;
 	ShotSettings settings{};

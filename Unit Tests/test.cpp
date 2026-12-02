@@ -219,10 +219,60 @@ TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
 	EXPECT_EQ(0, GetRegisterNB(pw));
 
 	EntityId id_a = objects.Create<cyclone::CollisionBox>();
+	auto obj = objects.Get(id_a);
+	cyclone::CollisionBox box = static_cast<cyclone::CollisionBox>(*obj);
+	pw.registerBox(id_a, *obj->body, box);
 
 	EXPECT_EQ(1, GetRegisterNB(pw));
 
 	pw.unregisterObject(id_a);
 
 	EXPECT_EQ(0, GetRegisterNB(pw));
+}
+
+
+TEST_F(PhysicsWorldTest, StepUsesCyclone) {
+	PhysicsWorld pw;
+	ObjectPool<cyclone::CollisionPrimitive, 2> objects;
+	double step = 1.0 / 60.0;
+
+
+	EntityId id_a = objects.Create<cyclone::CollisionBox>();
+	EntityId id_b = objects.Create<cyclone::CollisionBox>();
+
+
+	auto obja = objects.Get(id_a);
+	auto objb = objects.Get(id_b);
+
+	obja->body = new cyclone::RigidBody{};
+	objb->body = new cyclone::RigidBody{};
+
+	obja->body->setPosition(0, 20, 0);
+	obja->body->setMass(1);
+	obja->body->setVelocity(0, -9.81, 0);
+	obja->body->setDamping(1, 1);
+
+	objb->body->setPosition(0, 20, 0);
+	objb->body->setMass(1);
+	objb->body->setVelocity(0, -9.81, 0);
+	objb->body->setDamping(1, 1);
+
+
+	cyclone::CollisionBox boxA = static_cast<cyclone::CollisionBox>(*obja);
+	pw.registerBox(id_a, *obja->body, boxA);
+
+	cyclone::CollisionBox boxB = static_cast<cyclone::CollisionBox>(*objb);
+	pw.registerBox(id_b, *objb->body, boxB);
+
+	for (int i = 0; i < 60; i++) {
+		pw.step(step);
+	}
+	
+	cyclone::CollisionPrimitive* colA = objects.Get(id_a);
+	cyclone::CollisionPrimitive* colB = objects.Get(id_b);
+
+	cyclone::real vect = real_sqrt(
+		colA->body->getPosition().scalarProduct(colB->body->getPosition()));
+	EXPECT_TRUE(vect < 1e-4);
+
 }

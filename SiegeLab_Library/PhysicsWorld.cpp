@@ -1,30 +1,29 @@
 #include "PhysicsWorld.h"
 
-void PhysicsWorld::registerSphere(EntityId _id, 
-								  cyclone::RigidBody& _body, 
-								  cyclone::CollisionSphere& _sphere)
+void PhysicsWorld::registerSphere(EntityId _id,
+	cyclone::RigidBody& _body,
+	cyclone::CollisionSphere& _sphere)
 {
 	PhysicsRegistration registration;
 	registration.id = _id;
 	registration.bodyptr = &_body;
 	registration.collideptr = &_sphere;
 	registration.kind = ShapeKind::kSphere;
-	
-	for (int i = 0; i < m_nbRegister; i++)
+
+	for (PhysicsRegistration& item : m_registrations)
 	{
-		if (m_registrations[i].id == registration.id)
+		if (item.id == registration.id)
 		{
-			m_registrations[i] = registration;
+			item = registration;
 			return;
 		}
 	}
-	m_registrations[m_nbRegister] = registration;
-	m_nbRegister++;
+	m_registrations.push_back(registration);
 }
 
 void PhysicsWorld::registerBox(EntityId _id,
-							   cyclone::RigidBody& _body,
-							   cyclone::CollisionBox& _box)
+	cyclone::RigidBody& _body,
+	cyclone::CollisionBox& _box)
 {
 	PhysicsRegistration registration;
 	registration.id = _id;
@@ -32,47 +31,44 @@ void PhysicsWorld::registerBox(EntityId _id,
 	registration.collideptr = &_box;
 	registration.kind = ShapeKind::kBox;
 
-	for (int i = 0; i < m_nbRegister; i++)
+	for (PhysicsRegistration& item : m_registrations)
 	{
-		if (m_registrations[i].id == registration.id)
+		if (item.id == registration.id)
 		{
-			m_registrations[i] = registration;
+			item = registration;
 			return;
 		}
 	}
-	m_registrations[m_nbRegister] = registration;
-	m_nbRegister++;
+	m_registrations.push_back(registration);
 }
 
 void PhysicsWorld::registerPlane(cyclone::CollisionPlane& _plane)
 {
-	m_planes[m_nbPlane] = _plane;
-	m_nbPlane++;
+	m_planes.push_back(_plane);
 }
 
 void PhysicsWorld::unregisterObject(EntityId _id)
 {
-	int decal = m_nbRegister;
-	for (int index = 0; index < m_nbRegister; ++index)
+	for (int index = 0; index < m_registrations.size(); ++index)
 	{
 		if (m_registrations[index].id == _id)
 		{
-			decal = index;
-			m_nbRegister--;
+			m_registrations.erase(
+				m_registrations.begin() +
+				index);
 			break;
 		}
-	}
-
-	for (int index = decal; index < m_nbRegister; ++index)
-	{
-		m_registrations[index] = m_registrations[index + 1];
 	}
 }
 
 void PhysicsWorld::step(float _dt)
 {
-	
-
+	for (int i = 0; i < m_registrations.size(); i++) {
+		
+		if(m_registrations[i].bodyptr->getInverseMass() > 0)
+			m_registrations[i].bodyptr->integrate(_dt);
+		
+	}
 }
 
 void PhysicsWorld::reset()

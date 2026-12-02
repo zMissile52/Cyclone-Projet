@@ -1,13 +1,13 @@
 #include "PhysicsWorld.h"
 
 void PhysicsWorld::registerSphere(EntityId _id,
-	cyclone::RigidBody& _body,
-	cyclone::CollisionSphere& _sphere)
+	cyclone::RigidBody* _body,
+	cyclone::CollisionSphere* _sphere)
 {
 	PhysicsRegistration registration;
 	registration.id = _id;
-	registration.bodyptr = &_body;
-	registration.collideptr = &_sphere;
+	registration.bodyptr = _body;
+	registration.collideptr = _sphere;
 	registration.kind = ShapeKind::kSphere;
 
 	for (PhysicsRegistration& item : m_registrations)
@@ -22,13 +22,13 @@ void PhysicsWorld::registerSphere(EntityId _id,
 }
 
 void PhysicsWorld::registerBox(EntityId _id,
-	cyclone::RigidBody& _body,
-	cyclone::CollisionBox& _box)
+	cyclone::RigidBody* _body,
+	cyclone::CollisionBox* _box)
 {
 	PhysicsRegistration registration;
 	registration.id = _id;
-	registration.bodyptr = &_body;
-	registration.collideptr = &_box;
+	registration.bodyptr = _body;
+	registration.collideptr = _box;
 	registration.kind = ShapeKind::kBox;
 
 	for (PhysicsRegistration& item : m_registrations)

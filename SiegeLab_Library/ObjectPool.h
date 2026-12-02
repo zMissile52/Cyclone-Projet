@@ -31,7 +31,7 @@ public:
 
 	int GetGenerationSlot(const EntityId& id);
 	
-	//void ForEach(std::function<void(T&)> _l);
+	void ForEach(std::function<void(T&)> _l);
 
 };
 

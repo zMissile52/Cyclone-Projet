@@ -38,15 +38,15 @@ inline void ObjectPool<T, Capacity>::Clear()
 	}
 }
 
-/*template<typename T, int Capacity>
-inline void ForEach(std::function<void(T&)> _l)
+template<typename T, size_t Capacity>
+inline void ObjectPool<T, Capacity>::ForEach(std::function<void(T&)> _l)
 {
 	for (int i = 0; i < Capacity; i++) {
-		if (m_objects[i].value) {
+		if (m_objects[i] != nullptr) {
 			_l(m_objects[i].value);
 		}
 	}
-}*/
+}
 
 
 template<typename T, size_t Capacity>

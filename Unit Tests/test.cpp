@@ -216,7 +216,7 @@ TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
 	EntityId id_a = objects.Create<cyclone::CollisionBox>();
 	auto obj = objects.Get(id_a);
 	cyclone::CollisionBox box = static_cast<cyclone::CollisionBox>(*obj);
-	pw.registerBox(id_a, *obj->body, box);
+	pw.registerBox(id_a, obj->body, &box);
 
 	EXPECT_EQ(1, GetRegisterNB(pw));
 
@@ -246,18 +246,20 @@ TEST_F(PhysicsWorldTest, StepUsesCyclone) {
 	obja->body->setMass(1);
 	obja->body->setVelocity(0, -9.81, 0);
 	obja->body->setDamping(1, 1);
+	obja->body->setAwake();
 
 	objb->body->setPosition(0, 20, 0);
 	objb->body->setMass(1);
 	objb->body->setVelocity(0, -9.81, 0);
 	objb->body->setDamping(1, 1);
+	objb->body->setAwake();
 
 
 	cyclone::CollisionBox boxA = static_cast<cyclone::CollisionBox>(*obja);
-	pw.registerBox(id_a, *obja->body, boxA);
+	pw.registerBox(id_a, obja->body, &boxA);
 
 	cyclone::CollisionBox boxB = static_cast<cyclone::CollisionBox>(*objb);
-	pw.registerBox(id_b, *objb->body, boxB);
+	pw.registerBox(id_b, objb->body, &boxB);
 
 	for (int i = 0; i < 60; i++) {
 		pw.step(step);
@@ -266,8 +268,12 @@ TEST_F(PhysicsWorldTest, StepUsesCyclone) {
 	cyclone::CollisionPrimitive* colA = objects.Get(id_a);
 	cyclone::CollisionPrimitive* colB = objects.Get(id_b);
 
-	cyclone::real vect = real_sqrt(
-		colA->body->getPosition().scalarProduct(colB->body->getPosition()));
-	EXPECT_TRUE(vect < 1e-4);
+	const cyclone::Vector3 distance =
+		colA->body->getPosition() - colB->body->getPosition();
+	cyclone::real vect = real_sqrt(distance.scalarProduct(distance));
 
+	const cyclone::Vector3 initialPos = cyclone::Vector3(0, 20, 0);
+	EXPECT_TRUE(vect < 1e-4);
+	EXPECT_FALSE(colA->body->getPosition() == initialPos);
+	EXPECT_FALSE(colB->body->getPosition() == initialPos);
 }

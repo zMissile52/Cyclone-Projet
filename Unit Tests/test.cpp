@@ -120,16 +120,16 @@ TEST_F(LauncherTest, AimIsIndependentFromCamera)
 	InputSnapshot camera_input{};
 	camera_input.right_mouse_down = true;
 	camera_input.mouse_delta.x = 120.0f;
-	camera.update(camera_input, 1.0f);
+	camera.Update(camera_input, 1.0f);
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected));
 	const ::Vector3 camera_position_after_first_move =
-		camera.getCamera().position;
+		camera.GetCamera().position;
 
 	camera_input.mouse_delta.x = -240.0f;
-	camera.update(camera_input, 1.0f);
+	camera.Update(camera_input, 1.0f);
 	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected));
 	const ::Vector3 camera_position_after_second_move =
-		camera.getCamera().position;
+		camera.GetCamera().position;
 	const double camera_position_delta =
 		std::abs(camera_position_after_first_move.x - camera_position_after_second_move.x)
 		+ std::abs(camera_position_after_first_move.y - camera_position_after_second_move.y)
@@ -148,16 +148,16 @@ TEST_F(LauncherTest, SelectsConcreteProjectileKind)
 	launcher.Aim(input, 0.0f);
 	EXPECT_EQ(ProjectileKind::kHeavy,
 		launcher.GetShotSettings().projectile_kind);
-	//EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
-	//EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
+	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 
 	input = {};
 	input.is_key_pressed[(int)E_Key::ONE] = true;
 	launcher.Aim(input, 0.0f);
-	//EXPECT_EQ(ProjectileKind::kStandard,
-	//	launcher.GetShotSettings().projectile_kind);
-	//EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
-	//EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
+	EXPECT_EQ(ProjectileKind::kStandard,
+		launcher.GetShotSettings().projectile_kind);
+	EXPECT_NEAR(16.0, launcher.GetShotSettings().speed, kTolerance);
+	EXPECT_TRUE(Ecart(launcher.GetShotSettings().direction, expected_direction));
 }
 
 //Test TrajectoryPredictor
@@ -176,7 +176,7 @@ TEST(TrajectoryPredictor, StartsAtLauncher)
 	plane.offset = 0.0f;
 
 	const cyclone::CollisionPlane ground = plane;
-	const TrajectoryResult result = predictor.predictUntilFirstContact(
+	const TrajectoryResult result = predictor.PredictUntilFirstContact(
 		settings, nullptr, &ground, 0, 20, 1.0f / 60.0f);
 
 	ASSERT_GE(result.point_count, 1);

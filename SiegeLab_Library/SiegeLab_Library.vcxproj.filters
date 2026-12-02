@@ -110,9 +110,6 @@
     <ClInclude Include="ShotSettings.h">
       <Filter>Aiming</Filter>
     </ClInclude>
-    <ClInclude Include="TrajectoryPredictor.h">
-      <Filter>Entities\Projectiles</Filter>
-    </ClInclude>
     <ClInclude Include="HeavyProjectile.h">
       <Filter>Entities\Projectiles</Filter>
     </ClInclude>
@@ -130,6 +127,9 @@
     </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>Precompiled</Filter>
+    </ClInclude>
+    <ClInclude Include="TrajectoryPredictor.h">
+      <Filter>Aiming</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

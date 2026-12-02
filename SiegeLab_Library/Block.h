@@ -6,6 +6,7 @@
 #include "raylib.h"
 
 #include "GameEntity.h"
+#include "PhysicsWorld.h"
 
 struct BlockConfig
 {
@@ -21,7 +22,7 @@ class Block : public GameEntity
 {
 public:
 	void Draw() const override;
-	void RegisterPhysics(/*PhysicsWorld*/) override;
+	void RegisterPhysics(PhysicsWorld) override;
 	virtual void ConfigurePhysics() = 0;
 
 	void Configure(const BlockConfig& _config);

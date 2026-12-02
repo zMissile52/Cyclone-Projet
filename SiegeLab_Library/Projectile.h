@@ -8,13 +8,14 @@
 #include "GameEntity.h"
 #include "SceneObjects.h"
 #include "ShotSettings.h"
+#include "PhysicsWorld.h"
 
 class Projectile : public GameEntity
 {
 public:
     void Fire(const ShotSettings& _settings);
     void Draw() const override;
-    void RegisterPhysics(/*PhysicsWorld*/) override;
+    void RegisterPhysics(PhysicsWorld) override;
     virtual void ConfigurePhysics() = 0;
     void ConfigureSphereBody(cyclone::real _mass,
                              cyclone::real _radius);

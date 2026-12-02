@@ -30,7 +30,7 @@ void Projectile::Draw() const
     DrawSphere(draw_pos, static_cast<float>(m_sphere.radius), DARKGRAY);
 }
 
-void Projectile::RegisterPhysics()
+void Projectile::RegisterPhysics(PhysicsWorld)
 {
 }
 

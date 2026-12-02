@@ -94,7 +94,52 @@ TEST(Pool, ClearInvalidatesHandles) {
 
 TEST(Entities, FactoryCreatesDerivedTypes) 
 {
-	
+	SceneObjects scene;
+
+	const EntityId standard_id = scene.createEntity<StandardProjectile>();
+	const EntityId heavy_id = scene.createEntity<HeavyProjectile>();
+	GameEntity* standard = scene.get(standard_id);
+	GameEntity* heavy = scene.get(heavy_id);
+
+	EXPECT_NE(standard_id, heavy_id);
+	ASSERT_NE(nullptr, standard);
+	ASSERT_NE(nullptr, heavy);
+	EXPECT_NE(standard, heavy);
+	EXPECT_NE(&standard->GetBody(), &heavy->GetBody());
+
+	Projectile* standard_projectile = static_cast<Projectile*>(standard);
+	Projectile* heavy_projectile = static_cast<Projectile*>(heavy);
+	standard_projectile->ConfigurePhysics();
+	heavy_projectile->ConfigurePhysics();
+	EXPECT_EQ(&standard_projectile->GetBody(), standard_projectile->GetSphere().body);
+	EXPECT_EQ(&heavy_projectile->GetBody(), heavy_projectile->GetSphere().body);
+}
+
+TEST(Entities, VirtualDrawDispatchWithoutRTTI)
+{
+	CountingEntity entity;
+	GameEntity& base = entity;
+
+	EXPECT_EQ(0, entity.GetDrawCount());
+	base.Draw();
+	base.Draw();
+	EXPECT_EQ(2, entity.GetDrawCount());
+}
+
+TEST(Entities, ProjectileProfilesAreDistinct) 
+{
+	static_assert(std::is_base_of_v<Projectile, StandardProjectile>);
+	static_assert(std::is_base_of_v<Projectile, HeavyProjectile>);
+
+	StandardProjectile standard;
+	HeavyProjectile heavy;
+	standard.ConfigurePhysics();
+	heavy.ConfigurePhysics();
+
+	EXPECT_NEAR(1.0, standard.GetBody().getMass(), 1e-4);
+	EXPECT_NEAR(0.28, standard.GetSphere().radius, 1e-4);
+	EXPECT_NEAR(2.0, heavy.GetBody().getMass(), 1e-4);
+	EXPECT_NEAR(0.36, heavy.GetSphere().radius, 1e-4);
 }
 
 //Test Launcher
@@ -211,6 +256,7 @@ TEST(Trajectory, StartsAtLauncher)
 	EXPECT_NEAR(result.points[0].z, 0.0f, 1e-4f);
 }
 
+//Test Physics
 
 TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
 	PhysicsWorld pw;
@@ -271,8 +317,9 @@ TEST_F(PhysicsWorldTest, StepUsesCyclone) {
 	cyclone::CollisionPrimitive* colA = objects.Get(id_a);
 	cyclone::CollisionPrimitive* colB = objects.Get(id_b);
 
-	cyclone::real vect = real_sqrt(
-		colA->body->getPosition().scalarProduct(colB->body->getPosition()));
+	const cyclone::Vector3 distance = colA->body->getPosition()
+		- colB->body->getPosition();
+	cyclone::real vect = real_sqrt(distance.scalarProduct(distance));
 	EXPECT_TRUE(vect < 1e-4);
 
 }

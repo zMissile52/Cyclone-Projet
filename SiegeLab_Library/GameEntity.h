@@ -3,6 +3,8 @@
 
 #include <cyclone/body.h>
 
+class PhysicsWorld;
+
 class GameEntity
 {
 public:

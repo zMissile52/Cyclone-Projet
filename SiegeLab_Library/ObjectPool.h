@@ -16,7 +16,7 @@ private:
 public:
 	ObjectPool();
 
-	template<typename ...Param>
+	template<typename P,typename ...Param>
 	EntityId Create(Param... _arg);
 
 	T& Get(EntityId& _i); //TODO : remplace les int des index par l'entityID (regarde le doc)

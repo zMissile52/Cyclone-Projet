@@ -1,4 +1,5 @@
 #pragma once
+#include <type_traits>
 
 template<typename T, const int Capacity>
 inline ObjectPool<T, Capacity>::ObjectPool()
@@ -72,18 +73,25 @@ inline T* ObjectPool<T, Capacity>::ForEach(T _model)
 
 
 template<typename T, const int Capacity>
-template<typename... Param>
+template<typename P, typename... Param>
 inline EntityId ObjectPool<T, Capacity>::Create(Param... _arg)
 {
 	if (Capacity <= actualNBObjects) throw std::length_error("ObjectPool::Create : objectpool is full"); 
 
 	for (int i = 0; i < Capacity; i++) {
 		if (!isUsed[i]) {
-			objects[i] = T(_arg...);
+			if (std::is_convertible_v<P*, T>) {
+				objects[i] = new P(_arg...);
+			}
+			else {
+				objects[i] = T(_arg...);
+			}
+
 			isUsed[i] = true;
 			actualNBObjects++;
 			IdList[i].generation++;
 			return IdList[i];
+			
 		}
 	}
 

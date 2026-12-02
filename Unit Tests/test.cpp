@@ -7,11 +7,11 @@
 TEST(ObjectPool, poolCapacity) {
 	ObjectPool<int, 3> pool;
 
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
-	EntityId c = pool.Create(30);
+	EntityId a = pool.Create<int>(10);
+	EntityId b = pool.Create<int>(20);
+	EntityId c = pool.Create<int>(30);
 
-	EXPECT_ANY_THROW(pool.Create(40));
+	EXPECT_ANY_THROW(pool.Create<int>(40));
 
 	EXPECT_EQ(10, pool.Get(a));
 	EXPECT_EQ(20, pool.Get(b));
@@ -24,7 +24,7 @@ TEST(ObjectPool, poolCapacity) {
 TEST(ObjectPool, RecycledSlot) {
 	ObjectPool<int, 1> pool;
 
-	EntityId a = pool.Create(7);
+	EntityId a = pool.Create<int>(7);
 
 	EXPECT_EQ(7, pool.Get(a));
 
@@ -32,15 +32,15 @@ TEST(ObjectPool, RecycledSlot) {
 	EXPECT_THROW(pool.Get(a), std::length_error);
 
 
-	EntityId b = pool.Create(42);
+	EntityId b = pool.Create<int>(42);
 	EXPECT_NE(b, a);
 }
 
 TEST(ObjectPool, StaleHandleRejected) {
 	ObjectPool<int, 1> pool;
-	EntityId a = pool.Create(7);
+	EntityId a = pool.Create<int>(7);
 	pool.Destroy(a);
-	EntityId b = pool.Create(42);
+	EntityId b = pool.Create<int>(42);
 	EXPECT_ANY_THROW(pool.Get(a));
 	EXPECT_EQ(42, pool.Get(b));
 	EXPECT_NE(7, pool.Get(b));
@@ -49,9 +49,9 @@ TEST(ObjectPool, StaleHandleRejected) {
 TEST(ObjectPool, LiveAdressStable) {
 	ObjectPool<int, 3> pool;
 
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
-	EntityId c = pool.Create(30);
+	EntityId a = pool.Create<int>(10);
+	EntityId b = pool.Create<int>(20);
+	EntityId c = pool.Create<int>(30);
 
 	EXPECT_EQ(10, pool.Get(a));
 	EXPECT_EQ(a, pool.GetId(0));
@@ -59,14 +59,14 @@ TEST(ObjectPool, LiveAdressStable) {
 
 TEST(ObjectPool, ClearInvalidatesHandles) {
 	ObjectPool<int, 2> pool;
-	EntityId a = pool.Create(10);
-	EntityId b = pool.Create(20);
+	EntityId a = pool.Create<int>(10);
+	EntityId b = pool.Create<int>(20);
 
 	pool.Clear();
 
 	EXPECT_ANY_THROW(pool.Get(a));
 	EXPECT_ANY_THROW(pool.Get(b));
-	EntityId c = pool.Create(30);
+	EntityId c = pool.Create<int>(30);
 
 	EXPECT_EQ(30, pool.Get(c));
 }
@@ -188,17 +188,17 @@ TEST(TrajectoryPredictor, StartsAtLauncher)
 
 TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
 	PhysicsWorld pw;
-	ObjectPool<cyclone::CollisionPrimitive, 1> objects;
+	ObjectPool<cyclone::CollisionPrimitive*, 1> objects;
 
 	cyclone::CollisionBox box = cyclone::CollisionBox{};
 	
-	EntityId id_a = objects.Create(box);
+	EntityId id_a = objects.Create<cyclone::CollisionBox>();
 	EXPECT_EQ(0, GetRegisterNB(pw));
 
 
 	cyclone::CollisionBox cb = static_cast<cyclone::CollisionBox>
-		(objects.Get(id_a));
-	pw.registerBox(id_a, *objects.Get(id_a).body, cb);
+		(*objects.Get(id_a));
+	pw.registerBox(id_a, *objects.Get(id_a)->body, cb);
 
 	EXPECT_EQ(1, GetRegisterNB(pw));
 

@@ -10,8 +10,8 @@ public:
 	virtual void Draw() const = 0;
 	virtual void RegisterPhysics(/*PhysicsWorld*/) = 0;
 
-	const cyclone::RigidBody& Body() const { return m_body; }
-	cyclone::RigidBody& Body() { return m_body; }
+	const cyclone::RigidBody& GetBody() const { return m_body; }
+	cyclone::RigidBody& GetBody() { return m_body; }
 
 private:
 	cyclone::RigidBody m_body;

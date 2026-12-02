@@ -6,7 +6,7 @@
 void Block::Draw() const
 {
 	float matrix[16];
-	 Body().getGLTransform(matrix);
+	 GetBody().getGLTransform(matrix);
 
 	 const float width = static_cast<float>(m_box.halfSize.x * 2.0);
 	 const float height = static_cast<float>(m_box.halfSize.y * 2.0);
@@ -25,7 +25,7 @@ void Block::RegisterPhysics()
 
 void Block::Configure(const BlockConfig& _config)
 {
-	cyclone::RigidBody& body = Body();
+	cyclone::RigidBody& body = GetBody();
 	const cyclone::Vector3 half_size(
 		_config.width / 2.0f,
 		_config.height / 2.0f,
@@ -51,7 +51,7 @@ void Block::Configure(const BlockConfig& _config)
 
 void Block::ResetBodyState()
 {
-	cyclone::RigidBody& body = Body();
+	cyclone::RigidBody& body = GetBody();
 	body.setOrientation(1.0, 0.0, 0.0, 0.0);
 	body.setVelocity(0.0, 0.0, 0.0);
 	body.setRotation(0.0, 0.0, 0.0);

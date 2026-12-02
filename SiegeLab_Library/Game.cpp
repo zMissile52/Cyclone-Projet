@@ -20,7 +20,7 @@ namespace
 
     void StepProjectileFixed(Projectile& _proj, cyclone::ContactResolver& _resolver)
     {
-        cyclone::RigidBody& body = _proj.Body();
+        cyclone::RigidBody& body = _proj.GetBody();
         body.integrate(kFixedDt);
         cyclone::CollisionSphere& sphere = _proj.GetSphere();
         sphere.calculateInternals();

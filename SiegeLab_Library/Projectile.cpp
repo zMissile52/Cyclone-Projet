@@ -22,12 +22,16 @@ void Projectile::Fire(const ShotSettings& _settings)
 
 void Projectile::Draw() const
 {
-    const cyclone::Vector3 pos = GetBody().getPosition();
+    const cyclone::Vector3 pos = Body().getPosition();
     const ::Vector3 draw_pos{
         static_cast<float>(pos.x),
         static_cast<float>(pos.y),
         static_cast<float>(pos.z) };
     DrawSphere(draw_pos, static_cast<float>(m_sphere.radius), DARKGRAY);
+}
+
+void Projectile::RegisterPhysics()
+{
 }
 
 void Projectile::ConfigureSphereBody(cyclone::real _mass,

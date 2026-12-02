@@ -1,10 +1,19 @@
-#ifndef SIEGELAB_LIBRARY_LEVEL_BUILDER_H
-#define SIEGELAB_LIBRARY_LEVEL_BUILDER_H
+#ifndef SIEGELAB_LIBRARY_LEVEL_BUILDER_H_
+#define SIEGELAB_LIBRARY_LEVEL_BUILDER_H_
+
+#include "EntityId.h"
+#include "SceneObjects.h"
+
+struct BlockId 
+{
+	EntityId pillar;
+	EntityId cube;
+};
 
 class LevelBuilder
 {
 public:
-	void buildPillarCube();
+	BlockId BuildPillarCube(SceneObjects& _scene) const;
 };
 
 #endif

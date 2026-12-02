@@ -19,8 +19,8 @@ public:
     void ConfigureSphereBody(cyclone::real _mass,
                              cyclone::real _radius);
 
-    const cyclone::CollisionSphere& GetSphere() const { return m_sphere; }
-    cyclone::CollisionSphere& MutableSphere() { return m_sphere; }
+    const cyclone::CollisionSphere& Sphere() const { return m_sphere; }
+    cyclone::CollisionSphere& Sphere() { return m_sphere; }
 
 private:
     cyclone::CollisionSphere m_sphere{};

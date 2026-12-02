@@ -22,7 +22,7 @@ namespace
     {
         cyclone::RigidBody& body = _proj.Body();
         body.integrate(kFixedDt);
-        cyclone::CollisionSphere& sphere = _proj.MutableSphere();
+        cyclone::CollisionSphere& sphere = _proj.Sphere();
         sphere.calculateInternals();
 
         cyclone::CollisionPlane ground;

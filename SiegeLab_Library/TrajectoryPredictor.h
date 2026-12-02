@@ -1,5 +1,5 @@
-#ifndef SIEGELAB_LIBRARY_TRAJECTORY_PREDICTOR_H
-#define SIEGELAB_LIBRARY_TRAJECTORY_PREDICTOR_H
+#ifndef SIEGELAB_LIBRARY_TRAJECTORY_PREDICTOR_H_
+#define SIEGELAB_LIBRARY_TRAJECTORY_PREDICTOR_H_
 
 #include <cyclone/core.h>
 #include <cyclone/collide_fine.h>
@@ -20,7 +20,7 @@ struct TrajectoryResult
 class TrajectoryPredictor
 {
 public:
-    TrajectoryResult predictUntilFirstContact(
+    TrajectoryResult PredictUntilFirstContact(
         const ShotSettings& _settings,
         const cyclone::CollisionBox* _boxes,
         const cyclone::CollisionPlane* _planes,

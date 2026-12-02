@@ -22,7 +22,7 @@ namespace
     {
         cyclone::RigidBody& body = _proj.Body();
         body.integrate(kFixedDt);
-        cyclone::CollisionSphere& sphere = _proj.Sphere();
+        cyclone::CollisionSphere& sphere = _proj.GetSphere();
         sphere.calculateInternals();
 
         cyclone::CollisionPlane ground;
@@ -66,14 +66,14 @@ void Game::Run()
     {
         const float frame_dt = GetFrameTime();
         const InputSnapshot snap = input.Capture();
-        camera.update(snap, frame_dt);
+        camera.Update(snap, frame_dt);
         launcher.Aim(snap, frame_dt);
         ShotSettings aim_settings = launcher.GetShotSettings();
         aim_settings.origin = cyclone::Vector3(-5.25, 0.75, 0.0);
         cyclone::CollisionPlane ground;
         ground.direction = cyclone::Vector3(0.0, 1.0, 0.0);
         ground.offset = 0.0;
-        const TrajectoryResult trajectory = predictor.predictUntilFirstContact(
+        const TrajectoryResult trajectory = predictor.PredictUntilFirstContact(
             aim_settings, nullptr, &ground, 0, 120, kFixedDt);
 
         if (snap.fire_pressed_space)
@@ -96,7 +96,7 @@ void Game::Run()
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        BeginMode3D(camera.getCamera());
+        BeginMode3D(camera.GetCamera());
         if (active_proj != nullptr)
         {
             active_proj->Draw();

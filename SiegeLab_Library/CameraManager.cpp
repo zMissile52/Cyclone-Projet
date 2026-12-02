@@ -10,17 +10,17 @@ ICameraController* CameraManager::GetActive() const
 	return m_current_camera;
 }
 
-void CameraManager::update(const InputSnapshot& _input, float _dt)
+void CameraManager::Update(const InputSnapshot& _input, float _dt)
 {
 	if (m_current_camera != nullptr) {
-		m_current_camera->update(_input, _dt);
+		m_current_camera->Update(_input, _dt);
 	}
 }
 
-Camera3D CameraManager::getCamera() const
+Camera3D CameraManager::GetCamera() const
 {
 	if (m_current_camera != nullptr) {
-		m_current_camera->getCamera();
+		m_current_camera->GetCamera();
 	}
 	Camera3D fallback = { 0 };
 	fallback.position = {0.0f, 3.0f, 0.0f};
@@ -32,10 +32,10 @@ Camera3D CameraManager::getCamera() const
 	return fallback;
 }
 
-void CameraManager::reset()
+void CameraManager::Reset()
 {
 	if (m_current_camera != nullptr)
 	{
-		m_current_camera->reset();
+		m_current_camera->Reset();
 	}
 }

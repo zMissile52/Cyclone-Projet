@@ -2,11 +2,11 @@
 #include "raymath.h"
 #include <algorithm>
 
-void OrbitCamera::update(const InputSnapshot& _input, float _dt)
+void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
 {
     if (_input.reset_camera)
     {
-        reset();
+        Reset();
         return;
     }
 
@@ -24,7 +24,7 @@ void OrbitCamera::update(const InputSnapshot& _input, float _dt)
     m_position = Vector3Add(m_target, offset);
 }
 
-Camera3D OrbitCamera::getCamera()
+Camera3D OrbitCamera::GetCamera()
 {
     Camera3D camera = { 0 };
     camera.position = m_position; 
@@ -36,7 +36,7 @@ Camera3D OrbitCamera::getCamera()
     return camera;
 }
 
-void OrbitCamera::reset()
+void OrbitCamera::Reset()
 {
     m_target = m_initial_target;
     m_distance = m_intial_distance;

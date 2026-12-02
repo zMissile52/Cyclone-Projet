@@ -24,14 +24,14 @@ inline int g_keyLinks[(int)E_Key::Count] = {
 
 struct InputSnapshot
 {
-	bool    right_mouse_down = false;
+	bool right_mouse_down = false;
 	Vector2 mouse_delta{ 0.0f, 0.0f };
 
 	bool is_key_down[(int)E_Key::Count] = { false };
 	bool is_key_pressed[(int)E_Key::Count] = { false };
 
-	bool    reset_camera = false;
-	bool    fire_pressed_space = false;
+	bool reset_camera = false;
+	bool fire_pressed_space = false;
 };
 
 class InputController

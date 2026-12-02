@@ -13,7 +13,7 @@ public:
     void Draw() const;
 
     const ShotSettings& GetShotSettings() const { return m_shot_settings; }
-    ShotSettings& MutableShotSettings() { return m_shot_settings; }
+    ShotSettings& GetShotSettings() { return m_shot_settings; }
 
 private:
     void UpdateAnglesAndSpeed(const InputSnapshot& _input, float _dt);

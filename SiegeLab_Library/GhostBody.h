@@ -1,5 +1,5 @@
-#ifndef SIEGELAB_LIBRARY_GHOST_BODY_H
-#define SIEGELAB_LIBRARY_GHOST_BODY_H
+#ifndef SIEGELAB_LIBRARY_GHOST_BODY_H_
+#define SIEGELAB_LIBRARY_GHOST_BODY_H_
 
 #include <cyclone/body.h>
 #include <cyclone/collide_fine.h>

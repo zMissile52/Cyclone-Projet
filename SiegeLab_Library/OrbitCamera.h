@@ -8,9 +8,9 @@ class OrbitCamera : public ICameraController
 {
 	friend class OrbitCameraTest;
 public:
-	void update(const InputSnapshot& _input, float _dt) override;
-	Camera3D getCamera() override;
-	void reset() override;
+	void Update(const InputSnapshot& _input, float _dt) override;
+	Camera3D GetCamera() override;
+	void Reset() override;
 
 private:
 	Vector3 m_initial_target{ 0.0f, 1.0f, 0.0f };

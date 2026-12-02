@@ -10,9 +10,9 @@ class CameraManager
 public:
 	void SetActive(ICameraController* _controller);
 	ICameraController* GetActive() const;
-	void update(const InputSnapshot& _input, float _dt);
-	Camera3D getCamera() const;
-	void reset();
+	void Update(const InputSnapshot& _input, float _dt);
+	Camera3D GetCamera() const;
+	void Reset();
 
 private:
 	ICameraController* m_current_camera = nullptr;

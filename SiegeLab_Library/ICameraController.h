@@ -9,9 +9,9 @@ class ICameraController
 public:
 	virtual ~ICameraController() = default;
 
-	virtual void update(const InputSnapshot& _input, float _dt) = 0;
-	virtual Camera3D getCamera() = 0;
-	virtual void reset() = 0;
+	virtual void Update(const InputSnapshot& _input, float _dt) = 0;
+	virtual Camera3D GetCamera() = 0;
+	virtual void Reset() = 0;
 };
 
 #endif

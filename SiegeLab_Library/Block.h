@@ -26,8 +26,8 @@ public:
 
 	void Configure(const BlockConfig& _config);
 
-	const cyclone::CollisionBox& Box() const { return m_box; }
-	cyclone::CollisionBox& Box() { return m_box; }
+	const cyclone::CollisionBox& GetBox() const { return m_box; }
+	cyclone::CollisionBox& GetBox() { return m_box; }
 
 private:
 	void ResetBodyState();

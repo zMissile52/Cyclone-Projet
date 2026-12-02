@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "TrajectoryPredictor.h"
 
-TrajectoryResult TrajectoryPredictor::predictUntilFirstContact(
+TrajectoryResult TrajectoryPredictor::PredictUntilFirstContact(
 	const ShotSettings& _settings,
 	const cyclone::CollisionBox* _boxes,
 	const cyclone::CollisionPlane* _planes,

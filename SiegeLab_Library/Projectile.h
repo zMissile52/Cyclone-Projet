@@ -15,7 +15,7 @@ class Projectile : public GameEntity
 public:
     void Fire(const ShotSettings& _settings);
     void Draw() const override;
-    void RegisterPhysics(PhysicsWorld) override;
+    void RegisterPhysics(PhysicsWorld& _world) override;
     virtual void ConfigurePhysics() = 0;
     void ConfigureSphereBody(cyclone::real _mass,
                              cyclone::real _radius);

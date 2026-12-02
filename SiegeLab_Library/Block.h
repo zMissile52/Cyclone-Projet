@@ -22,7 +22,7 @@ class Block : public GameEntity
 {
 public:
 	void Draw() const override;
-	void RegisterPhysics(PhysicsWorld) override;
+	void RegisterPhysics(PhysicsWorld& _world) override;
 	virtual void ConfigurePhysics() = 0;
 
 	void Configure(const BlockConfig& _config);

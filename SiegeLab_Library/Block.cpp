@@ -19,7 +19,7 @@ void Block::Draw() const
 	 rlPopMatrix();
 }
 
-void Block::RegisterPhysics(PhysicsWorld)
+void Block::RegisterPhysics(PhysicsWorld& _world)
 {
 }
 

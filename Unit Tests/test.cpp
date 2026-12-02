@@ -2,6 +2,7 @@
 
 #include <cmath>
 
+using namespace cyclone;
 
 // Test ObjectPool
 TEST(ObjectPool, poolCapacity) {
@@ -276,4 +277,19 @@ TEST_F(PhysicsWorldTest, StepUsesCyclone) {
 	EXPECT_TRUE(vect < 1e-4);
 	EXPECT_FALSE(colA->body->getPosition() == initialPos);
 	EXPECT_FALSE(colB->body->getPosition() == initialPos);
+}
+
+
+TEST_F(PhysicsWorldTest, RegisteredColliderIsUsed) {
+	PhysicsWorld world;
+	ObjectPool<cyclone::CollisionPrimitive, 1> objects;
+	EntityId id = objects.Create<CollisionSphere>();
+	
+	CollisionSphere sphere = static_cast<CollisionSphere>(*objects.Get(id));
+	world.registerSphere(id, objects.Get(id)->body, &sphere);
+	sphere.radius = 0.5;
+	sphere.body = new cyclone::RigidBody{};
+	sphere.body->setPosition(0, 0.45, 0);
+
+
 }

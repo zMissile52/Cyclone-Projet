@@ -58,7 +58,7 @@ inline EntityId ObjectPool<T, Capacity>::Create()
 		Slot& slot = m_objects[i];
 		if (!slot.value)
 		{
-			slot.value = new P();
+			slot.value = new P{};
 			return EntityId(i, slot.generation);
 		}
 	}

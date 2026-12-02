@@ -15,3 +15,5 @@
 #include <TrajectoryPredictor.h>
 #include <PhysicsWorld.h>
 #include "PhysicsWorldTest.inl"
+#include <ObjectPool.h>
+#include "ObjectPoolTest.inl"

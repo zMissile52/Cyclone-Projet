@@ -1,98 +1,71 @@
 #pragma once
+#include <assert.h>
 #include <type_traits>
 
-template<typename T, const int Capacity>
+template<typename T, size_t Capacity>
 inline ObjectPool<T, Capacity>::ObjectPool()
 {
-	
-	if (Capacity <= 0) return; // TODO error
-	
-	objects = new T[Capacity];
-	isUsed = new bool[Capacity]();
-	IdList = new EntityId[Capacity];
-	for (uint32_t i = 0; i < Capacity; i++) {
-		IdList[i].slot = i;
+	static_assert(Capacity > 0, "");
+}
+
+template<typename T, size_t Capacity>
+inline T* ObjectPool<T, Capacity>::Get(const EntityId& _i) const
+{
+	assert(!(_i.slot >= m_objects.size()));
+
+	if (_i.slot < 0 || m_objects[_i.slot].generation != _i.generation)
+		return nullptr;
+	return m_objects[_i.slot].value;
+}
+
+template<typename T, size_t Capacity>
+inline void ObjectPool<T, Capacity>::Destroy(const EntityId& _i)
+{
+	if (_i.slot < 0 || _i.slot >= Capacity) return;
+
+	if (m_objects[_i.slot].value) {
+		m_objects[_i.slot].value = nullptr;
+		m_objects[_i.slot].generation++;
 	}
 }
 
-template<typename T, const int Capacity>
-inline T& ObjectPool<T, Capacity>::Get(EntityId& _i)
-{
-	if (_i.slot < 0 || _i.slot >= Capacity) throw std::length_error("ObjectPool::Get : index not between [0, capacity]");
-	if (actualNBObjects <= 0) throw std::length_error("ObjectPool::Get : objectpool is empty");
-	if (_i.generation != IdList[_i.slot].generation) throw std::invalid_argument("ObjectPool::Get : id invalid");
-
-	return objects[_i.slot];
-}
-
-template<typename T, int Capacity>
-inline void ObjectPool<T, Capacity>::Destroy(EntityId& _i)
-{
-	if (_i.slot < 0 || _i.slot >= Capacity) throw std::length_error("ObjectPool::Destroy : index not between [0, capacity]");
-
-	if (isUsed[_i.slot]) {
-		isUsed[_i.slot] = false;
-		actualNBObjects--;
-	}
-	
-}
-
-template<typename T, int Capacity>
-inline EntityId ObjectPool<T, Capacity>::GetId(int _i) const
-{
-	return IdList[_i];
-}
-
-template<typename T, int Capacity>
+template<typename T, size_t Capacity>
 inline void ObjectPool<T, Capacity>::Clear()
 {
 	for (uint32_t i = 0; i < Capacity; i++) {
-		isUsed[i] = false;
-		objects[i] = T{};
-		IdList[i].generation = 0;
-		actualNBObjects = 0;
+		m_objects[i].value = nullptr;
+		m_objects[i].generation = 0;
 	}
 }
 
-template<typename T, int Capacity>
-inline T* ObjectPool<T, Capacity>::ForEach(T _model)
+/*template<typename T, int Capacity>
+inline void ForEach(std::function<void(T&)> _l)
 {
-	uint32_t size = 0;
-	T* list;
 	for (int i = 0; i < Capacity; i++) {
-		if (isUsed[i]) {
-			if (_model == objects[i]) {
-				list[0] = objects[i];
-				size++;
-			}
+		if (m_objects[i].value) {
+			_l(m_objects[i].value);
 		}
 	}
+}*/
 
-	return list;
+
+template<typename T, size_t Capacity>
+template<typename P>
+inline EntityId ObjectPool<T, Capacity>::Create()
+{
+	for (int i = 0; i < Capacity; i++) {
+
+		Slot& slot = m_objects[i];
+		if (!slot.value)
+		{
+			slot.value = new P();
+			return EntityId(i, slot.generation);
+		}
+	}
+	return EntityId(-1, -1);
 }
 
-
-template<typename T, const int Capacity>
-template<typename P, typename... Param>
-inline EntityId ObjectPool<T, Capacity>::Create(Param... _arg)
-{
-	if (Capacity <= actualNBObjects) throw std::length_error("ObjectPool::Create : objectpool is full"); 
-
-	for (int i = 0; i < Capacity; i++) {
-		if (!isUsed[i]) {
-			if (std::is_convertible_v<P*, T>) {
-				objects[i] = new P(_arg...);
-			}
-			else {
-				objects[i] = T(_arg...);
-			}
-
-			isUsed[i] = true;
-			actualNBObjects++;
-			IdList[i].generation++;
-			return IdList[i];
-			
-		}
-	}
-
+template<typename T, size_t Capacity>
+int ObjectPool<T, Capacity>::GetGenerationSlot(const EntityId& id) {
+	return m_objects[id.slot].generation;
 }

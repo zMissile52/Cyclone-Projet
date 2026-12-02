@@ -117,6 +117,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="LauncherTest.inl" />
+    <None Include="ObjectPoolTest.inl" />
     <None Include="OrbitCameraTest.inl" />
     <None Include="packages.config" />
     <None Include="PhysicsWorldTest.inl" />

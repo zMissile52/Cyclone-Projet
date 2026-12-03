@@ -2,7 +2,6 @@
 
 class EntitiesTest : public::testing::Test 
 {
-
 };
 
 class CountingEntity : public GameEntity
@@ -14,4 +13,10 @@ public:
 
 private:
 	mutable int m_draw_count = 0;
+};
+
+template <typename T>
+concept CanCreateEntity = requires(SceneObjects _scene)
+{
+	_scene.createEntity<T>();
 };

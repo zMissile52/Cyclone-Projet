@@ -5,6 +5,8 @@
 #pragma once
 
 #include "gtest/gtest.h"
+#include "raylib.h"
+#include "raymath.h"
 #include <Game.h>
 #include <cyclone/cyclone.h>
 #include <ObjectPool.h>

@@ -142,6 +142,123 @@ TEST(Entities, ProjectileProfilesAreDistinct)
 	EXPECT_NEAR(0.36, heavy.GetSphere().radius, 1e-4);
 }
 
+TEST(Entities, ConstrainedFactoryRejectsUnrelatedTypes)
+{
+	static_assert(CanCreateEntity<StandardProjectile>);
+	static_assert(!CanCreateEntity<int>);
+
+	SceneObjects scene;
+	const EntityId id = scene.createEntity<StandardProjectile>();
+	EXPECT_NE(nullptr, scene.get(id));
+}
+
+//Test Camera
+
+TEST_F(OrbitCameraTest, TargetAndRadiusRemainStable)
+{
+	const Vector3 target{ 2.0f, 1.0f, 0.0f };
+	const float radius = 10.0f;
+	OrbitCamera cam;
+	SetState(cam, target, radius, 0.0f, 20.0f);
+
+	const Camera3D first = cam.GetCamera();
+	EXPECT_NEAR(2.0f, first.position.x, kPosTol);
+	EXPECT_NEAR(4.4202f, first.position.y, kPosTol);
+	EXPECT_NEAR(9.3969f, first.position.z, kPosTol);
+	EXPECT_NEAR(radius, DistanceToTarget(first, target), kPosTol);
+
+	SetState(cam, target, radius, 90.0f, 30.0f);
+	const Camera3D second = cam.GetCamera();
+	EXPECT_NEAR(10.6603f, second.position.x, kPosTol);
+	EXPECT_NEAR(6.0f, second.position.y, kPosTol);
+	EXPECT_NEAR(0.0f, second.position.z, kPosTol);
+	EXPECT_NEAR(radius, DistanceToTarget(second, target), kPosTol);
+}
+
+TEST_F(OrbitCameraTest, PitchAndZoomAreClamped)
+{
+	OrbitCamera cam;
+	InputSnapshot drag{};
+	drag.right_mouse_down = true;
+	drag.mouse_delta.y = 400.0f;
+	cam.Update(drag, 1.0f / 60.0f);
+	EXPECT_NEAR(0.0f, cam.GetPitch(), kPosTol);
+
+	drag.mouse_delta.y = -800.0f;
+	cam.Update(drag, 1.0f / 60.0f);
+	EXPECT_NEAR(kMaxPitch, cam.GetPitch(), kPosTol);
+
+	SetState(cam, { 0.0f, 0.0f, 0.0f }, 2.0f, 0.0f, 0.0f);
+	EXPECT_NEAR(2.0f, cam.GetDistance(), kPosTol);
+}
+
+TEST_F(OrbitCameraTest, FullTurnReturnsToSamePose)
+{
+	const Vector3 target{ 0.0f, 0.0f, 0.0f };
+	OrbitCamera cam;
+	SetState(cam, target, 10.0f, 30.0f, 20.0f);
+	const Vector3 start_pos = cam.GetCamera().position;
+
+	SetState(cam, target, 10.0f, 390.0f, 20.0f);
+	const Vector3 end_pos = cam.GetCamera().position;
+	EXPECT_NEAR(4.6985f, end_pos.x, kPosTol);
+	EXPECT_NEAR(3.4202f, end_pos.y, kPosTol);
+	EXPECT_NEAR(8.1380f, end_pos.z, kPosTol);
+	EXPECT_LT(std::abs(start_pos.x - end_pos.x), kTurnTol);
+	EXPECT_LT(std::abs(start_pos.y - end_pos.y), kTurnTol);
+	EXPECT_LT(std::abs(start_pos.z - end_pos.z), kTurnTol);
+}
+
+TEST_F(OrbitCameraTest, RotationSpeedUsesDeltaTime)
+{
+	OrbitCamera cam_a;
+	SetState(cam_a, { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0.0f);
+	StepKeyYaw(cam_a, 90.0f, 1.0f, 0.5f);
+
+	OrbitCamera cam_b;
+	SetState(cam_b, { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0.0f);
+	StepKeyYaw(cam_b, 90.0f, 1.0f, 0.25f);
+	StepKeyYaw(cam_b, 90.0f, 1.0f, 0.25f);
+
+	const Vector3 pos_a = cam_a.GetCamera().position;
+	const Vector3 pos_b = cam_b.GetCamera().position;
+	EXPECT_NEAR(45.0f, cam_a.GetYaw(), kPosTol);
+	EXPECT_NEAR(7.0711f, pos_a.x, kPosTol);
+	EXPECT_NEAR(7.0711f, pos_a.z, kPosTol);
+	EXPECT_NEAR(pos_a.x, pos_b.x, kTurnTol);
+	EXPECT_NEAR(pos_a.y, pos_b.y, kTurnTol);
+	EXPECT_NEAR(pos_a.z, pos_b.z, kTurnTol);
+}
+
+TEST_F(OrbitCameraTest, MouseDragIsFrameRateIndependent)
+{
+	OrbitCamera cam_60;
+	SetState(cam_60, { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0.0f);
+	InputSnapshot drag_60{};
+	drag_60.right_mouse_down = true;
+	drag_60.mouse_delta.x = 2.0f;
+	for (int i = 0; i < 60; ++i)
+	{
+		cam_60.Update(drag_60, 1.0f / 60.0f);
+	}
+
+	OrbitCamera cam_30;
+	SetState(cam_30, { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0.0f);
+	InputSnapshot drag_30{};
+	drag_30.right_mouse_down = true;
+	drag_30.mouse_delta.x = 4.0f;
+	for (int i = 0; i < 30; ++i)
+	{
+		cam_30.Update(drag_30, 1.0f / 30.0f);
+	}
+
+	const Vector3 pos_60 = cam_60.GetCamera().position;
+	EXPECT_NEAR(30.0f, cam_60.GetYaw(), kPosTol);
+	EXPECT_NEAR(5.0f, pos_60.x, kPosTol);
+	EXPECT_NEAR(8.6603f, pos_60.z, kPosTol);
+	EXPECT_NEAR(cam_60.GetYaw(), cam_30.GetYaw(), kPosTol);
+}
+
 //Test Launcher
 
 TEST_F(LauncherTest, ZeroAzimuthHasNoZComponent)

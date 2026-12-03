@@ -82,16 +82,16 @@ void PhysicsWorld::step(float _dt)
 	fillCollisionList();
 	for (int i = 0; i < m_registrations.size(); i++) {
 		
-		if (m_registrations[i].bodyptr->getInverseMass() > 0) {
-			m_registrations[i].bodyptr->integrate(_dt);
+		if (m_registrations[i].body_ptr->getInverseMass() > 0) {
+			m_registrations[i].body_ptr->integrate(_dt);
 			for (int j = i; j < m_registrations.size(); j++) {
 				if (j == i) continue;
 				cyclone::CollisionData* data;
 				int kind_a = (int)m_registrations[i].kind;
 				int kind_b = (int)m_registrations[j].kind;
 
-				cyclone::CollisionPrimitive* collide_a = m_registrations[i].collideptr;
-				cyclone::CollisionPrimitive* collide_b = m_registrations[j].collideptr;
+				cyclone::CollisionPrimitive* collide_a = m_registrations[i].collide_ptr;
+				cyclone::CollisionPrimitive* collide_b = m_registrations[j].collide_ptr;
 
 				m_collision_list[kind_a][kind_b](collide_a, collide_b, data);
 				
@@ -123,8 +123,5 @@ void PhysicsWorld::fillCollisionList()
 	
 	registerCollisionType<CollisionBox, CollisionBox,
 		CollisionDetector::boxAndBox>(ShapeKind::kBox, ShapeKind::kBox);
-
-	registerCollisionType<CollisionBox, CollisionPlane,
-		CollisionDetector::boxAndHalfSpace>(ShapeKind::kBox, ShapeKind::kPlane);
 
 }

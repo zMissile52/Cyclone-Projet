@@ -34,6 +34,7 @@ struct PhysicsRegistration
 	ShapeKind kind{};
 };
 
+
 class PhysicsWorld
 {
 	friend class PhysicsWorldTest;
@@ -93,10 +94,11 @@ inline void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
 
 	if (i == j) return;
 
-	m_collision_list[i][j] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPrimitive* y
+	m_collision_list[j][i] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPrimitive* y
 		, cyclone::CollisionData* data)
 		{
 			const unsigned cout = F(static_cast<X&>(*x), static_cast<Y&>(*y), data);
+			return cout;
 		};
 }
 

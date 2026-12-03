@@ -86,7 +86,7 @@ void PhysicsWorld::step(float _dt)
 			m_registrations[i].body_ptr->integrate(_dt);
 			for (int j = i; j < m_registrations.size(); j++) {
 				if (j == i) continue;
-				cyclone::CollisionData* data;
+				cyclone::CollisionData* data{};
 				int kind_a = (int)m_registrations[i].kind;
 				int kind_b = (int)m_registrations[j].kind;
 

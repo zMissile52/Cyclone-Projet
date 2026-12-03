@@ -217,7 +217,7 @@ TEST_F(PhysicsWorldTest, RegisterBorrowsObject) {
 	EntityId id_a = objects.Create<cyclone::CollisionBox>();
 	auto obj = objects.Get(id_a);
 	cyclone::CollisionBox box = static_cast<cyclone::CollisionBox>(*obj);
-	pw.registerBox(id_a, obj->body, &box);
+	pw.registerBox(id_a, *obj->body, box);
 
 	EXPECT_EQ(1, GetRegisterNB(pw));
 
@@ -257,10 +257,10 @@ TEST_F(PhysicsWorldTest, StepUsesCyclone) {
 
 
 	cyclone::CollisionBox boxA = static_cast<cyclone::CollisionBox>(*obja);
-	pw.registerBox(id_a, obja->body, &boxA);
+	pw.registerBox(id_a, *obja->body, boxA);
 
 	cyclone::CollisionBox boxB = static_cast<cyclone::CollisionBox>(*objb);
-	pw.registerBox(id_b, objb->body, &boxB);
+	pw.registerBox(id_b, *objb->body, boxB);
 
 	for (int i = 0; i < 60; i++) {
 		pw.step(step);
@@ -286,7 +286,7 @@ TEST_F(PhysicsWorldTest, RegisteredColliderIsUsed) {
 	EntityId id = objects.Create<CollisionSphere>();
 	
 	CollisionSphere sphere = static_cast<CollisionSphere>(*objects.Get(id));
-	world.registerSphere(id, objects.Get(id)->body, &sphere);
+	world.registerSphere(id, *objects.Get(id)->body, sphere);
 	sphere.radius = 0.5;
 	sphere.body = new cyclone::RigidBody{};
 	sphere.body->setPosition(0, 0.45, 0);

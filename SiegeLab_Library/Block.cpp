@@ -23,6 +23,20 @@ void Block::RegisterPhysics(PhysicsWorld& _world)
 {
 }
 
+void Block::SleepIfIdle(float _velocity_threshold)
+{
+	cyclone::RigidBody& body = GetBody();
+	const cyclone::real threshold = static_cast<cyclone::real>(_velocity_threshold);
+
+	if (body.getVelocity().squareMagnitude() +
+		body.getRotation().squareMagnitude() < threshold * threshold)
+	{
+		body.setVelocity(0.0, 0.0, 0.0);
+		body.setRotation(0.0, 0.0, 0.0);
+		body.setAwake(false);
+	}
+}
+
 void Block::Configure(const BlockConfig& _config)
 {
 	cyclone::RigidBody& body = GetBody();
@@ -37,6 +51,11 @@ void Block::Configure(const BlockConfig& _config)
 	body.setMass(_config.mass);
 	inertia.setBlockInertiaTensor(half_size, _config.mass);
 	body.setInertiaTensor(inertia);
+
+	cyclone::Matrix3 fixed_rotation;
+	fixed_rotation.setDiagonal(0.0f, 0.0f, 0.0f);
+	body.setInverseInertiaTensor(fixed_rotation);
+
 	body.setDamping(0.98, 0.85);
 	body.setAcceleration(0.0, -9.81, 0.0);
 	body.setPosition(_config.center);
@@ -52,10 +71,12 @@ void Block::Configure(const BlockConfig& _config)
 void Block::ResetBodyState()
 {
 	cyclone::RigidBody& body = GetBody();
+
 	body.setOrientation(1.0, 0.0, 0.0, 0.0);
 	body.setVelocity(0.0, 0.0, 0.0);
 	body.setRotation(0.0, 0.0, 0.0);
 	body.clearAccumulators();
-	body.setAwake(true);
-	body.setCanSleep(false);
+
+	body.setCanSleep(true);
+	body.setAwake(false);
 }

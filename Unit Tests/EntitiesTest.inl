@@ -9,7 +9,7 @@ class CountingEntity : public GameEntity
 {
 public:
 	void Draw() const override { ++m_draw_count; }
-	void RegisterPhysics() override {}
+	void RegisterPhysics(PhysicsWorld& _world) override {}
 	int GetDrawCount() const { return m_draw_count; }
 
 private:

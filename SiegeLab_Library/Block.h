@@ -26,6 +26,7 @@ public:
 	virtual void ConfigurePhysics() = 0;
 
 	void Configure(const BlockConfig& _config);
+	void SleepIfIdle(float _velocity_threshold);
 
 	const cyclone::CollisionBox& GetBox() const { return m_box; }
 	cyclone::CollisionBox& GetBox() { return m_box; }

@@ -24,7 +24,7 @@ void OrbitCamera::Update(const InputSnapshot& _input, float _dt)
     m_position = Vector3Add(m_target, offset);
 }
 
-Camera3D OrbitCamera::GetCamera()
+Camera3D OrbitCamera::GetCamera() const
 {
     Camera3D camera = { 0 };
     camera.position = m_position; 

@@ -9,7 +9,7 @@ class OrbitCamera : public ICameraController
 	friend class OrbitCameraTest;
 public:
 	void Update(const InputSnapshot& _input, float _dt) override;
-	Camera3D GetCamera() override;
+	Camera3D GetCamera() const override;
 	void Reset() override;
 
 private:

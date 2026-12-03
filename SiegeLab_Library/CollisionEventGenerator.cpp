@@ -1,6 +1,7 @@
 #include "CollisionEventGenerator.h"
 
-void CollisionEventGenerator::generate(InputSnapshot _is)
+void CollisionEventGenerator::generate(ContactSnapshot _snapshot,
+	CollisionPairState coverage)
 {
 
 }

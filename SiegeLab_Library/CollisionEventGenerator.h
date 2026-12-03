@@ -1,16 +1,15 @@
 #pragma once
-#include "InputController.h"
-
-struct CollisionPairState {
-	bool armed;
-	int quietFrames;
-	int missingFrames;
-};
+#include "PhysicsWorld.h"
 
 class CollisionEventGenerator
 {
+	struct CollisionPairState {
+		bool armed;
+		int quietFrames;
+		int missingFrames;
+	};
 public:
-	void generate(InputSnapshot _is);
+	void generate(ContactSnapshot _snapshot, CollisionPairState coverage);
 	void reset();
 };
 

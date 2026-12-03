@@ -5,13 +5,26 @@
 #include <cyclone/core.h>
 #include <cyclone/body.h>
 #include <cyclone/collide_fine.h>
+#include <array>
 
 #include "EntityId.h"
 
+struct ContactSnapshot {
+	EntityId idA;
+	EntityId idB;
+	cyclone::Vector3 point;
+	cyclone::Vector3 normal;
+	double closingSpeed;
+};
+
 enum class ShapeKind {
 	kSphere,
-	kBox
+	kBox,
+	kPlane,
+	Count
 };
+
+
 
 struct PhysicsRegistration
 {
@@ -35,10 +48,50 @@ public:
 	void unregisterObject(EntityId _id);
 	void step(float _dt);
 	void reset();
+	
+
 
 private:
+	using CollisionFonction = unsigned(*)(
+		cyclone::CollisionPrimitive*,
+		cyclone::CollisionPrimitive*, 
+		cyclone::CollisionData*);
+
+	void fillCollisionList();
+
+	template<typename X, typename Y, unsigned (*F)(const X&, const Y&, cyclone::CollisionData*)>
+	void registerCollisionType(ShapeKind a, ShapeKind b);
+
+	static constexpr size_t list_size = static_cast<size_t>(ShapeKind::Count);
+	
+	std::array<std::array<CollisionFonction, list_size>, list_size> m_collision_list{};
 	std::vector<PhysicsRegistration> m_registrations;
-	std::vector < cyclone::CollisionPlane > m_planes;
+	std::vector<cyclone::CollisionPlane> m_planes;
+	//CollisionEventGenerator m_collision_event;
 };
 
+
+// X = class shape1, Y = class shape2, F = fonction de relation entre les 2
+template<typename X, typename Y, unsigned (*F)(const X&, const Y&, cyclone::CollisionData*)>
+inline void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
+{
+	auto i = (int)a;
+	auto j = (int)b;
+	m_collision_list[i][j] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPrimitive* y
+		, cyclone::CollisionData* data)
+		{ 
+			return F(static_cast<X&>(*x), static_cast<Y&>(*y), data); 
+		};
+
+	if (i == j) return;
+
+	m_collision_list[i][j] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPrimitive* y
+		, cyclone::CollisionData* data)
+		{
+			const unsigned cout = F(static_cast<X&>(*x), static_cast<Y&>(*y), data);
+		};
+}
+
 #endif
+
+

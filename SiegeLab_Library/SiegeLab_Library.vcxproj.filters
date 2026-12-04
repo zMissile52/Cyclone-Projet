@@ -53,6 +53,9 @@
     <ClCompile Include="pch.cpp">
       <Filter>Precompiled</Filter>
     </ClCompile>
+    <ClCompile Include="TestScene.cpp">
+      <Filter>Level</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game.h" />
@@ -130,6 +133,9 @@
     </ClInclude>
     <ClInclude Include="TrajectoryPredictor.h">
       <Filter>Aiming</Filter>
+    </ClInclude>
+    <ClInclude Include="TestScene.h">
+      <Filter>Level</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

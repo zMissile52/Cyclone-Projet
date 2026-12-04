@@ -52,10 +52,6 @@ void Block::Configure(const BlockConfig& _config)
 	inertia.setBlockInertiaTensor(half_size, _config.mass);
 	body.setInertiaTensor(inertia);
 
-	cyclone::Matrix3 fixed_rotation;
-	fixed_rotation.setDiagonal(0.0f, 0.0f, 0.0f);
-	body.setInverseInertiaTensor(fixed_rotation);
-
 	body.setDamping(0.98, 0.85);
 	body.setAcceleration(0.0, -9.81, 0.0);
 	body.setPosition(_config.center);
@@ -78,5 +74,5 @@ void Block::ResetBodyState()
 	body.clearAccumulators();
 
 	body.setCanSleep(true);
-	body.setAwake(false);
+	body.setAwake(true);
 }

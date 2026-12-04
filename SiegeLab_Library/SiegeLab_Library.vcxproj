@@ -178,6 +178,7 @@
     <ClInclude Include="SceneObjects.h" />
     <ClInclude Include="StandardProjectile.h" />
     <ClInclude Include="ShotSettings.h" />
+    <ClInclude Include="TestScene.h" />
     <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
@@ -203,6 +204,7 @@
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObjects.cpp" />
     <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="TestScene.cpp" />
     <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <ItemGroup>

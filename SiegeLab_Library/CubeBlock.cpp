@@ -1,5 +1,10 @@
 #include "CubeBlock.h"
 
+void CubeBlock::SetPosition(const cyclone::Vector3& _position)
+{
+	m_position = _position;
+}
+
 void CubeBlock::ConfigurePhysics()
 {
 	BlockConfig config;
@@ -7,7 +12,7 @@ void CubeBlock::ConfigurePhysics()
 	config.height = 1.0f;
 	config.length = 1.0f;
 	config.mass = 1.5f;
-	config.center = cyclone::Vector3(0.0f, 3.5f, 0.0f);
-	config.color = RED;
+	config.center = m_position;
+	config.color = ORANGE;
 	Configure(config);
 }

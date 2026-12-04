@@ -4,6 +4,76 @@
 
 #include "raylib.h"
 
+void TestScene::Initialize()
+{
+    m_resolver.setIterations(100, 100);
+
+    const std::array<cyclone::Vector3, 6> pillar_positions = {
+        cyclone::Vector3(-1.0f, 1.5f, 0.0f),
+        cyclone::Vector3(1.0f, 1.5f, 0.0f),
+        cyclone::Vector3(-2.5f, 1.5f, -2.5f),
+        cyclone::Vector3(2.5f, 1.5f, -2.5f),
+        cyclone::Vector3(-2.5f, 1.5f, 2.5f),
+        cyclone::Vector3(2.5f, 1.5f, 2.5f)
+    };
+
+    for (std::size_t index = 0; index < m_pillars.size(); ++index)
+    {
+        m_pillars[index].SetPosition(pillar_positions[index]);
+        m_pillars[index].ConfigurePhysics();
+    }
+    m_cube.SetPosition(cyclone::Vector3(-1.0f, 3.5f, 0.0f));
+    m_cube.ConfigurePhysics();
+}
+
+void TestScene::Update(float _frame_dt, const InputSnapshot& _input)
+{
+    m_camera.Update(_input, _frame_dt);
+    m_launcher.Aim(_input, _frame_dt);
+
+    ShotSettings aim_settings = m_launcher.GetShotSettings();
+    aim_settings.origin = CreateProjectileOrigin();
+
+    const cyclone::CollisionPlane ground = CreateGroundPlane();
+
+    m_trajectory = m_predictor.PredictUntilFirstContact(
+        aim_settings,
+        nullptr,
+        &ground,
+        0,
+        kTrajectorySteps,
+        kFixedDt);
+
+    if (_input.fire_pressed_space)
+        HandleShot(aim_settings);
+
+    UpdatePhysics(_frame_dt);
+}
+
+void TestScene::Draw() const
+{
+    BeginDrawing();
+    ClearBackground(RAYWHITE);
+
+    BeginMode3D(m_camera.GetCamera());
+
+    for (const PillarBlock& pillar : m_pillars)
+    {
+        pillar.Draw();
+    }
+    m_cube.Draw();
+
+    if (m_active_proj != nullptr)
+        m_active_proj->Draw();
+
+    m_predictor.DrawTrajectory(m_trajectory);
+    m_launcher.Draw();
+    DrawGrid(10, 1.0f);
+
+    EndMode3D();
+    EndDrawing();
+}
+
 cyclone::Vector3 TestScene::CreateProjectileOrigin()
 {
     return cyclone::Vector3(-5.25, 0.75, 0.0);
@@ -55,8 +125,7 @@ void TestScene::AddBlockContacts(
 {
     for (PillarBlock& pillar : m_pillars)
     {
-        if (!_data.hasMoreContacts())
-            break;
+        if (!_data.hasMoreContacts()) break;
 
         cyclone::CollisionDetector::boxAndHalfSpace(
             pillar.GetBox(), _ground, &_data);
@@ -72,8 +141,7 @@ void TestScene::AddBlockContacts(
     {
         for (std::size_t second = first + 1; second < m_pillars.size(); ++second)
         {
-            if (!_data.hasMoreContacts())
-                return;
+            if (!_data.hasMoreContacts()) return;
 
             cyclone::CollisionDetector::boxAndBox(
                 m_pillars[first].GetBox(),
@@ -104,8 +172,7 @@ void TestScene::AddProjectileContacts(
 
     for (PillarBlock& pillar : m_pillars)
     {
-        if (!_data.hasMoreContacts())
-            break;
+        if (!_data.hasMoreContacts()) break;
 
         cyclone::CollisionDetector::boxAndSphere(
             pillar.GetBox(), sphere, &_data);
@@ -120,8 +187,7 @@ void TestScene::AddProjectileContacts(
 
 void TestScene::ResolveContacts(cyclone::CollisionData& _data)
 {
-    if (_data.contactCount == 0)
-        return;
+    if (_data.contactCount == 0) return;
 
     m_resolver.resolveContacts(
         _data.contactArray, _data.contactCount, kFixedDt);
@@ -148,8 +214,7 @@ void TestScene::RefreshBodies(Projectile* _projectile)
     }
     m_cube.GetBox().calculateInternals();
 
-    if (_projectile == nullptr)
-        return;
+    if (_projectile == nullptr) return;
 
     _projectile->GetBody().calculateDerivedData();
     _projectile->GetSphere().calculateInternals();
@@ -177,62 +242,6 @@ void TestScene::StepPhysics()
     RefreshBodies(m_active_proj);
 }
 
-void TestScene::Initialize()
-{
-    m_resolver.setIterations(100, 100);
-
-    const std::array<cyclone::Vector3, 6> pillar_positions = {
-        cyclone::Vector3(-1.0f, 1.5f, 0.0f),
-        cyclone::Vector3(1.0f, 1.5f, 0.0f),
-        cyclone::Vector3(-2.5f, 1.5f, -2.5f),
-        cyclone::Vector3(2.5f, 1.5f, -2.5f),
-        cyclone::Vector3(-2.5f, 1.5f, 2.5f),
-        cyclone::Vector3(2.5f, 1.5f, 2.5f)
-    };
-
-    for (std::size_t index = 0; index < m_pillars.size(); ++index)
-    {
-        m_pillars[index].SetPosition(pillar_positions[index]);
-        m_pillars[index].ConfigurePhysics();
-    }
-    m_cube.SetPosition(cyclone::Vector3(-1.0f, 3.5f, 0.0f));
-    m_cube.ConfigurePhysics();
-}
-
-void TestScene::HandleShot(const ShotSettings& _settings)
-{
-    m_active_proj =
-        (_settings.projectile_kind == ProjectileKind::kHeavy)
-        ? static_cast<Projectile*>(&m_heavy_proj)
-        : static_cast<Projectile*>(&m_std_proj);
-
-    m_active_proj->Fire(_settings);
-}
-
-void TestScene::Update(float _frame_dt, const InputSnapshot& _input)
-{
-    m_camera.Update(_input, _frame_dt);
-    m_launcher.Aim(_input, _frame_dt);
-
-    ShotSettings aim_settings = m_launcher.GetShotSettings();
-    aim_settings.origin = CreateProjectileOrigin();
-
-    const cyclone::CollisionPlane ground = CreateGroundPlane();
-
-    m_trajectory = m_predictor.PredictUntilFirstContact(
-        aim_settings,
-        nullptr,
-        &ground,
-        0,
-        kTrajectorySteps,
-        kFixedDt);
-
-    if (_input.fire_pressed_space)
-        HandleShot(aim_settings);
-
-    UpdatePhysics(_frame_dt);
-}
-
 void TestScene::UpdatePhysics(float _frame_dt)
 {
     m_accumulator += _frame_dt;
@@ -244,26 +253,12 @@ void TestScene::UpdatePhysics(float _frame_dt)
     }
 }
 
-void TestScene::Draw() const
+void TestScene::HandleShot(const ShotSettings& _settings)
 {
-    BeginDrawing();
-    ClearBackground(RAYWHITE);
+    m_active_proj =
+        (_settings.projectile_kind == ProjectileKind::kHeavy)
+        ? static_cast<Projectile*>(&m_heavy_proj)
+        : static_cast<Projectile*>(&m_std_proj);
 
-    BeginMode3D(m_camera.GetCamera());
-
-    for (const PillarBlock& pillar : m_pillars)
-    {
-        pillar.Draw();
-    }
-    m_cube.Draw();
-
-    if (m_active_proj != nullptr)
-        m_active_proj->Draw();
-
-    m_predictor.DrawTrajectory(m_trajectory);
-    m_launcher.Draw();
-    DrawGrid(10, 1.0f);
-
-    EndMode3D();
-    EndDrawing();
+    m_active_proj->Fire(_settings);
 }

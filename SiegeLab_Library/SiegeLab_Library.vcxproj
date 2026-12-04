@@ -153,18 +153,59 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Block.h" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="CollisionEventDispatcher.h" />
+    <ClInclude Include="CollisionEventGenerator.h" />
+    <ClInclude Include="CubeBlock.h" />
+    <ClInclude Include="EntityId.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameEntity.h" />
+    <ClInclude Include="GhostBody.h" />
+    <ClInclude Include="ICameraController.h" />
+    <ClInclude Include="ICollisionListener.h" />
+    <ClInclude Include="InputController.h" />
+    <ClInclude Include="HeavyProjectile.h" />
+    <ClInclude Include="Launcher.h" />
+    <ClInclude Include="LevelBuilder.h" />
+    <ClInclude Include="ObjectPool.h" />
+    <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PhysicsWorld.h" />
+    <ClInclude Include="PillarBlock.h" />
+    <ClInclude Include="Projectile.h" />
+    <ClInclude Include="SceneObjects.h" />
+    <ClInclude Include="StandardProjectile.h" />
+    <ClInclude Include="ShotSettings.h" />
+    <ClInclude Include="TestScene.h" />
+    <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Block.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CollisionEventDispatcher.cpp" />
+    <ClCompile Include="CollisionEventGenerator.cpp" />
+    <ClCompile Include="CubeBlock.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="InputController.cpp" />
+    <ClCompile Include="HeavyProjectile.cpp" />
+    <ClCompile Include="Launcher.cpp" />
+    <ClCompile Include="LevelBuilder.cpp" />
+    <ClCompile Include="OrbitCamera.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp" />
+    <ClCompile Include="PillarBlock.cpp" />
+    <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="SceneObjects.cpp" />
+    <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="TestScene.cpp" />
+    <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
@@ -172,7 +213,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="ObjectPool.inl" />
     <None Include="packages.config" />
+    <None Include="SceneObjects.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

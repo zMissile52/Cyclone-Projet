@@ -4,13 +4,6 @@
 
 #include "raylib.h"
 
-constexpr float TestScene::kFixedDt;
-constexpr unsigned TestScene::kMaxContacts;
-constexpr float TestScene::kContactFriction;
-constexpr float TestScene::kContactRestitution;
-constexpr float TestScene::kContactTolerance;
-constexpr unsigned TestScene::kTrajectorySteps;
-
 cyclone::Vector3 TestScene::CreateProjectileOrigin()
 {
     return cyclone::Vector3(-5.25, 0.75, 0.0);

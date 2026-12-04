@@ -291,4 +291,8 @@ TEST_F(PhysicsWorldTest, RegisteredColliderIsUsed) {
 	sphere.body = new cyclone::RigidBody{};
 	sphere.body->setPosition(0, 0.45, 0);
 
+	world.step(0.25);
+
+
+
 }

@@ -52,6 +52,9 @@ public:
 	void step(float _dt);
 	void reset();
 	
+	void ResetCollisionData();
+	bool HasContactCapacity() const;
+	void ResolveCollisionData(float _dt);
 
 
 private:
@@ -65,9 +68,14 @@ private:
 	template<typename X, typename Y, unsigned (*F)(const X&, const Y&, cyclone::CollisionData*)>
 	void registerCollisionType(ShapeKind a, ShapeKind b);
 
+	template<typename X, unsigned (*F)(const X&, 
+		const cyclone::CollisionPlane&, cyclone::CollisionData*)>
+	void registerCollisionPlane(ShapeKind a);
+
 	static constexpr size_t list_size = static_cast<size_t>(ShapeKind::Count);
 	
-	std::array<std::array<CollisionFonction, list_size>, list_size> m_collision_list{};
+	std::array<std::array
+		<CollisionFonction, list_size>, list_size> m_collision_list{};
 	std::vector<PhysicsRegistration> m_registrations;
 	std::vector<cyclone::CollisionPlane> m_planes;
 
@@ -82,7 +90,7 @@ private:
 
 // X = class shape1, Y = class shape2, F = fonction de relation entre les 2
 template<typename X, typename Y, unsigned (*F)(const X&, const Y&, cyclone::CollisionData*)>
-inline void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
+void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
 {
 	auto i = (int)a;
 	auto j = (int)b;
@@ -97,10 +105,10 @@ inline void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
 	m_collision_list[j][i] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPrimitive* y
 		, cyclone::CollisionData* data)
 		{
-			const unsigned cout = F(static_cast<X&>(*x), static_cast<Y&>(*y), data);
-			return cout;
+			return F(static_cast<X&>(*y), static_cast<Y&>(*x), data);
 		};
 }
+
 
 
 #endif

@@ -191,8 +191,8 @@ void TestScene::Initialize()
     const std::array<cyclone::Vector3, 6> pillar_positions = {
         cyclone::Vector3(-1.0f, 1.5f, 0.0f),
         cyclone::Vector3(1.0f, 1.5f, 0.0f),
-        cyclone::Vector3(-2.5f, 1.5f, -1.5f),
-        cyclone::Vector3(2.5f, 1.5f, -1.5f),
+        cyclone::Vector3(-2.5f, 1.5f, -2.5f),
+        cyclone::Vector3(2.5f, 1.5f, -2.5f),
         cyclone::Vector3(-2.5f, 1.5f, 2.5f),
         cyclone::Vector3(2.5f, 1.5f, 2.5f)
     };

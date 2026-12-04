@@ -133,6 +133,13 @@ void PhysicsWorld::fillCollisionList()
 	registerCollisionType<CollisionBox, CollisionBox,
 		CollisionDetector::boxAndBox>(ShapeKind::kBox, ShapeKind::kBox);
 
+	registerCollisionPlane<CollisionBox,
+		CollisionDetector::boxAndHalfSpace>(ShapeKind::kBox, PlaneKind::kHalf);
+	registerCollisionPlane<CollisionSphere,
+		CollisionDetector::sphereAndHalfSpace>(ShapeKind::kSphere, PlaneKind::kHalf);
+	registerCollisionPlane<CollisionSphere,
+		CollisionDetector::sphereAndTruePlane>(ShapeKind::kBox, PlaneKind::kTrue);
+
 }
 
 

@@ -24,6 +24,12 @@ enum class ShapeKind {
 	Count
 };
 
+enum class PlaneKind {
+	kHalf,
+	kTrue,
+	Count
+};
+
 
 
 struct PhysicsRegistration
@@ -63,6 +69,12 @@ private:
 		cyclone::CollisionPrimitive*, 
 		cyclone::CollisionData*);
 
+	using CollisionPlaneFonc = 
+		unsigned(*)(
+			cyclone::CollisionPrimitive*,
+			cyclone::CollisionPlane&,
+			cyclone::CollisionData*);
+
 	void fillCollisionList();
 
 	template<typename X, typename Y, unsigned (*F)(const X&, const Y&, cyclone::CollisionData*)>
@@ -70,12 +82,15 @@ private:
 
 	template<typename X, unsigned (*F)(const X&, 
 		const cyclone::CollisionPlane&, cyclone::CollisionData*)>
-	void registerCollisionPlane(ShapeKind a);
+	void registerCollisionPlane(ShapeKind a, PlaneKind b);
 
 	static constexpr size_t list_size = static_cast<size_t>(ShapeKind::Count);
+	static constexpr size_t plane_cout = static_cast<size_t>(PlaneKind::Count);
 	
 	std::array<std::array
 		<CollisionFonction, list_size>, list_size> m_collision_list{};
+	std::array<std::array
+		<CollisionPlaneFonc, list_size>, plane_cout> m_collisions_planes{};
 	std::vector<PhysicsRegistration> m_registrations;
 	std::vector<cyclone::CollisionPlane> m_planes;
 
@@ -109,6 +124,19 @@ void PhysicsWorld::registerCollisionType(ShapeKind a, ShapeKind b)
 		};
 }
 
+
+template<typename X, unsigned (*F)(const X&, const cyclone::CollisionPlane&, cyclone::CollisionData*)>
+void PhysicsWorld::registerCollisionPlane(ShapeKind a, PlaneKind b)
+{
+	auto i = (int)a;
+	auto j = (int)b;
+	m_collisions_planes[i][j] = [](cyclone::CollisionPrimitive* x, cyclone::CollisionPlane& y
+		, cyclone::CollisionData* data)
+		{
+			return F(static_cast<X&>(*x), y, data);
+		};
+
+}
 
 
 #endif
